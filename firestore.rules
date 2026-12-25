@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function uref() { return /databases/$(database)/documents/users/$(request.auth.uid); }
+    function role() { return exists(uref()) ? get(uref()).data.role : 'aucun'; }
+    function isAdmin() { return signed() && role() == 'admin'; }
+    function isAcc() { return signed() && role() == 'acc'; }
+    function cfg() { return /databases/$(database)/documents/config/eglise; }
+    function codeOk(c) { return (!exists(cfg()) && c == 'MEVAA-2027') || (exists(cfg()) && c == get(cfg()).data.code); }
+
+    match /config/{d} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /users/{uid} {
+      allow read: if signed() && (request.auth.uid == uid || isAdmin());
+      allow create: if isAdmin()
+        || (signed() && request.auth.uid == uid && request.resource.data.role == 'disc' && codeOk(request.resource.data.code));
+      allow update: if isAdmin()
+        || (signed() && request.auth.uid == uid && request.resource.data.role == resource.data.role);
+      allow delete: if isAdmin();
+    }
+    match /accompagnateurs/{uid} {
+      allow read: if signed();
+      allow write: if isAdmin();
+    }
+    match /bilans/{uid} {
+      allow read: if signed() && (request.auth.uid == uid || isAdmin() || (isAcc() && resource.data.accId == request.auth.uid));
+      allow create: if signed() && request.auth.uid == uid && request.resource.data.accId == null && role() == 'disc';
+      allow update: if isAdmin()
+        || (signed() && request.auth.uid == uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['prayers']))
+        || (isAcc() && resource.data.accId == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cr', 'prayers']));
+      allow delete: if isAdmin();
+    }
+  }
+}

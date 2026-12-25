@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcher comme Lui</title>
+<meta name="description" content="Bilan – suivi de ma croissance personnelle et perspectives. Mission Évangélique des Actes des Apôtres.">
+<meta name="theme-color" content="#5E0B15">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pastoral et raffiné, comme une maison de haute couture qui recevrait ses hôtes
+   IDEA: un livret relié de cuir bordeaux, filets d'or, pages ivoire
+   PICTURE: la roue de santé à six branches, dorée sur ivoire, écho du chandelier du logo
+   COLOUR and TYPE: bordeaux profond dominant, ivoire en fond, or en accent; Cormorant Garamond + Jost
+   LAYOUT: grand panneau bordeaux à l'accueil, colonne de lecture pour le disciple, tableau aéré pour l'administration */
+:root{color-scheme:light dark;--bx:#5E0B15;--bx2:light-dark(#F6ECEC,#2a1215);--gold:#B8913A;--goldt:light-dark(#86661c,#e2c27a);--gold2:light-dark(#F8F1E2,#2b2414);--bg:light-dark(#FBF8F2,#120b0d);--card:light-dark(#fff,#1c1416);--ink:light-dark(#1c1a1a,#F3EEE6);--mut:light-dark(#6b6560,#b3aaa2);--line:light-dark(#E7DFD2,#3a2c2e);--blue:light-dark(#1D4E9E,#9dbcf2);--blue2:light-dark(#EEF3FB,#172235);--ok:light-dark(#2f6b18,#9bd07a);--okb:light-dark(#EDF5E4,#1b2614);--bad:light-dark(#A32D2D,#f2a0a0);--badb:light-dark(#FBECEC,#3a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,32px)}h3{font-size:21px}
+em.or{font-style:italic;color:var(--goldt)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border-radius:2px;border:1px solid var(--line);background:var(--card);padding:10px 18px;min-height:44px;letter-spacing:.01em}
+button.pri{background:var(--bx);border-color:var(--bx);color:#FBF3E4;font-weight:500}
+button.gold{background:var(--gold);border-color:var(--gold);color:#241900;font-weight:600}
+button.link{border:0;background:none;padding:0;min-height:0;color:var(--goldt);font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label.chip:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:2px;background:var(--card);min-height:44px}
+textarea{min-height:84px;resize:vertical}
+label{font-size:15px}
+.top{background:var(--bx);color:#FBF3E4;border-bottom:1px solid var(--gold)}
+.top .in{max-width:1140px;margin:auto;padding:14px max(4vw,16px);display:flex;gap:14px;align-items:center}
+.top img{width:52px;height:52px;border-radius:50%;flex:none;box-shadow:0 0 0 1px var(--gold),0 0 0 4px var(--bx),0 0 0 5px rgba(184,145,58,.55)}
+.top .wm{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;line-height:1}
+.top .st{font-size:13px;color:#E6CFA0;margin-top:3px}
+.top .who{margin-left:auto;text-align:right;font-size:13px;color:#E6CFA0}
+.top .who button{margin-top:4px;min-height:34px;padding:4px 12px;background:transparent;color:#FBF3E4;border-color:rgba(230,207,160,.5);font-size:13px}
+main{max-width:1140px;margin:auto;padding:28px max(4vw,14px) 70px}
+.col{max-width:620px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);padding:22px;position:relative}
+.card.fr::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold2);pointer-events:none}
+.stack>*+*{margin-top:16px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px 0;border:0}
+.prog{display:flex;gap:4px;margin:0 0 16px}.prog i{flex:1;height:3px;background:var(--line)}.prog i.on{background:var(--gold)}
+.mut{color:var(--mut)}.sm{font-size:14px}.xs{font-size:13px}
+.verse{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;line-height:1.4;color:var(--ink);border-left:1px solid var(--gold);padding-left:14px;margin:0}
+.verse small{display:block;font-family:Jost,sans-serif;font-style:normal;font-size:13px;color:var(--mut);margin-top:4px}
+.refs{background:var(--gold2);border-radius:2px;padding:10px 14px;font-size:14px}
+.q{padding:14px 0;border-top:1px solid var(--line)}.q>p{margin:0 0 8px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale button{padding:6px 2px;font-weight:600;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.scale button small{font-weight:400;font-size:11px;color:var(--mut)}
+.scale button[aria-pressed=true]{background:var(--bx);border-color:var(--bx);color:#FBF3E4}.scale button[aria-pressed=true] small{color:#E6CFA0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+label.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:2px;padding:8px 12px;min-height:44px;cursor:pointer;background:var(--card)}
+label.chip input{accent-color:var(--bx);width:18px;height:18px;flex:none}
+label.chip:has(input:checked){border-color:var(--bx);background:var(--bx2);color:light-dark(var(--bx),#f3c9cd)}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.sug button{min-height:36px;padding:5px 10px;font-size:13px;text-align:left;border-style:dashed;border-color:var(--gold);color:var(--goldt);background:transparent}
+.priv{background:var(--gold2);padding:14px}
+.priv b{display:block;font-size:14px;margin-bottom:6px}
+.note{background:var(--blue2);color:var(--blue);padding:10px 14px;font-size:14px}
+.err{color:var(--bad);font-size:14px;margin:8px 0 0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.p-bad{background:var(--badb);color:var(--bad)}.p-ok{background:var(--okb);color:var(--ok)}.p-gold{background:var(--gold2);color:var(--goldt)}.p-blue{background:var(--blue2);color:var(--blue)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;align-items:start}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);padding:14px 16px}.kpi b{display:block;font:600 34px/1.1 "Cormorant Garamond",serif}
+.bars{display:grid;grid-template-columns:minmax(0,9em) 1fr 2.6em;gap:8px 10px;align-items:center;font-size:14px}
+.bar{height:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--bx)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.wheel{width:100%;max-width:460px;display:block;margin:auto}
+.lbl{font:500 12.5px Jost,sans-serif;fill:var(--ink)}
+.log{font-size:14px;border-left:1px solid var(--gold);padding:4px 12px;margin-top:8px}
+.hab{border-top:1px solid var(--line);padding:14px 0}.hab h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.hab h3 span{font:600 15px Jost,sans-serif;color:var(--goldt);white-space:nowrap}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tabs button{border:0;border-bottom:2px solid transparent;background:none;border-radius:0;color:var(--mut)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold);font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:calc(100vh - 81px)}
+.hero .art{background:var(--bx);color:#FBF3E4;padding:clamp(28px,6vw,72px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero .art::before{content:"";position:absolute;inset:18px;border:1px solid rgba(184,145,58,.55);pointer-events:none}
+.hero .art svg{position:absolute;right:-60px;bottom:-60px;width:360px;opacity:.18}
+.hero .art h1{color:#FBF3E4;max-width:12ch}.hero .art .verse{color:#F3E6CC;border-color:var(--gold);margin-top:22px;max-width:34ch}.hero .art .verse small{color:#D9BD86}
+.hero .art p.lead{color:#EAD7B4;max-width:40ch;margin:18px 0 0}
+.hero .frm{padding:clamp(24px,5vw,64px);display:flex;align-items:center}
+.hero .frm>div{width:100%;max-width:420px;margin:auto}
+.demo{border:1px dashed var(--gold);padding:12px 14px;font-size:13px}
+.demo button{min-height:34px;padding:4px 10px;font-size:13px;margin:6px 6px 0 0}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);padding:18px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:150px;border-radius:0}
+.tile:hover{border-color:var(--gold)}.tile b{font:600 22px "Cormorant Garamond",serif}
+.tile[disabled]{opacity:.6;cursor:default}
+table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th,table.t td{text-align:left;padding:9px 6px;border-top:1px solid var(--line);vertical-align:top}table.t th{font-weight:600;color:var(--mut);border-top:0}
+.teaser{background:var(--bx);color:#FBF3E4;padding:22px;position:relative}.teaser::before{content:"";position:absolute;inset:6px;border:1px solid rgba(184,145,58,.5);pointer-events:none}
+.teaser h3{color:#FBF3E4}.teaser .big{font:600 30px "Cormorant Garamond",serif;color:#E6CFA0}
+.teaser ul{margin:10px 0 0;padding-left:18px;color:#F3E6CC}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.hero .art svg{width:240px}}
+@media(max-width:600px){.top img{width:42px;height:42px}.top .wm{font-size:21px}.top .st{display:none}.scale button small{display:none}
+ .stack-t thead{display:none}.stack-t tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack-t td{border:0;padding:2px 0}}
+@media print{.top .who,.noprint{display:none}body{background:#fff}}
+</style>
+<style>.hab{break-inside:avoid}.load{padding:60px 0;text-align:center;color:var(--mut)}.pdfmode .noprint{display:none!important}</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="logo.jpg" alt="Logo de la Mission Évangélique des Actes des Apôtres">
+  <div><div class="wm">Marcher comme Lui</div><div class="st" id="sous"></div></div>
+  <div class="who" id="who"></div>
+</div></header>
+<main id="app"><p class="load">Chargement…</p></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+<script type="module">
+import {initializeApp,deleteApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,query,where} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+const FB={apiKey:"AIzaSyCbmHnojgqC_D0XiHQ5ljY3ZSR5xzbKIi0",authDomain:"marcher-comme-lui.firebaseapp.com",projectId:"marcher-comme-lui",storageBucket:"marcher-comme-lui.firebasestorage.app",messagingSenderId:"580473077805",appId:"1:580473077805:web:c731bd471638f1df3f78a4"};
+const EMAILJS={serviceId:'',templateId:'',publicKey:''};
+const fb=initializeApp(FB),auth=getAuth(fb),db=getFirestore(fb);auth.languageCode='fr';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const f1=n=>(Math.round(n*10)/10).toFixed(1).replace('.',',');
+const today=()=>new Date().toLocaleDateString('fr-FR');
+const SC=['Pas du tout','Rarement','Parfois','Souvent','Toujours'];
+const H=[
+{k:'spi',t:'Santé spirituelle',s:'Spirituelle',def:"Une relation florissante avec le Père : demeurer en Lui par la prière et la Parole, se souvenir de qui Il est et de qui vous êtes en Christ, résister par la puissance du Saint-Esprit.",refs:'Demeurer : Luc 5:16 ; Luc 4:1, 14, 18 · Se souvenir : Marc 2:10 ; 8:31 ; 14:62 · Résister : Matthieu 4:1-4',
+ vs:['Josué 1:8','Jean 15:5','Psaume 1:2'],obs:['Le manque de temps le matin','Le téléphone et les réseaux sociaux','La fatigue'],
+ items:[
+ {q:"Je passe chaque jour un temps de qualité avec Dieu dans la prière et la Parole.",l:"le temps quotidien avec Dieu",a:"Réserver chaque matin 20 minutes de prière et de lecture de la Bible",g:"Prier et lire la Bible chaque jour, sans interruption"},
+ {q:"Je connais les traits de caractère de Dieu et mon identité en Christ.",l:"la connaissance de Dieu et de votre identité en Christ",a:"Méditer chaque semaine un trait du caractère de Dieu et un verset sur mon identité en Christ",g:"Pouvoir citer 10 versets sur mon identité en Christ"},
+ {q:"Je dépends du Saint-Esprit plutôt que de mes propres capacités et dons.",l:"la dépendance du Saint-Esprit",a:"Commencer chaque tâche importante par une prière demandant la direction du Saint-Esprit",g:"Tenir un carnet des directions et des exaucements reçus"},
+ {q:"Je maîtrise mon temps d'écran (téléphone, télévision) et je garde mes pensées pures.",l:"la maîtrise des écrans et la pureté des pensées",a:"Limiter les réseaux sociaux à une heure par jour et éteindre le téléphone pendant mon culte personnel",g:"Avoir réduit de moitié mon temps d'écran"},
+ {q:"J'ai grandi spirituellement au cours de l'année écoulée.",l:"la croissance spirituelle de l'année",a:"Suivre un plan de lecture biblique annuel et participer à une étude biblique",g:"Être à jour dans mon plan de lecture biblique"}],
+ priv:"Comment Dieu décrirait-Il votre vie de prière (intime, profonde, joyeuse, dispersée, précipitée…) ? Y a-t-il quelque chose dont vous avez besoin de vous repentir ?"},
+{k:'phy',t:'Santé physique',s:'Physique',def:"Votre corps appartient au Seigneur (et à votre conjoint) : vous en prenez soin, vous veillez au repos et à l'activité physique, conduit par le Saint-Esprit et non par vos appétits.",refs:'Repos : Marc 6:31 · Soins : Marc 2:23 ; 9:2 · Force et endurance : Matthieu 26:67 ; Jean 19:1-3, 17',
+ vs:['1 Corinthiens 6:19-20','Marc 6:31','3 Jean 1:2'],obs:['Le manque de temps','La fatigue','Les habitudes de la maison'],
+ items:[
+ {q:"J'ai une activité physique régulière.",l:"l'activité physique",a:"Marcher ou faire du sport 30 minutes, trois fois par semaine",g:"Tenir ce rythme trois mois sans interruption"},
+ {q:"Mes habitudes alimentaires sont saines et maîtrisées.",l:"l'alimentation",a:"Réduire le sucre, les fritures et les repas tardifs, et boire davantage d'eau",g:"Avoir adopté trois nouvelles habitudes alimentaires"},
+ {q:"Je dors suffisamment et je prends du repos.",l:"le sommeil et le repos",a:"Me coucher à heure fixe pour dormir au moins 7 heures",g:"Dormir 7 heures au moins cinq nuits sur sept"},
+ {q:"Je pratique un temps de « sabbat » : repos hebdomadaire et pauses dans l'année.",l:"le sabbat et les temps de pause",a:"Réserver une demi-journée de repos par semaine, sans travail",g:"Avoir pris au moins une semaine de congé dans le semestre"},
+ {q:"Mes convictions sur l'alcool sont guidées par les Écritures plutôt que par la culture.",l:"les convictions sur l'alcool",a:"Étudier ce que la Bible enseigne sur l'alcool et fixer ma conviction",g:"Vivre ma conviction sans compromis"}],
+ priv:"Qu'est-ce qui motive vos choix alimentaires ? L'apparence physique est-elle une préoccupation excessive pour vous ?"},
+{k:'emo',t:'Santé émotionnelle',s:'Émotionnelle',def:"Vous partagez vos sentiments, vos peurs et vos frustrations avec Dieu et avec d'autres plutôt que d'en être submergé ; vous vous appuyez sur la souveraineté de Dieu, le réconfort du Saint-Esprit et des amitiés solides.",refs:'Colère : Marc 3:5 · Angoisse : Luc 12:50 ; Matthieu 26:37-38 · Joie : Luc 10:21 ; Jean 15:11 · Paix : Jean 14:27 ; 16:33',
+ vs:['Philippiens 4:6-7','Éphésiens 4:26','Jean 14:27'],obs:['Garder les choses pour moi','Le stress au travail','La peur du jugement'],
+ items:[
+ {q:"Je confie régulièrement mes sentiments, mes peurs et mes frustrations à Dieu et à des personnes de confiance.",l:"le partage de vos émotions",a:"Partager chaque semaine mes joies et mes peines avec mon accompagnateur ou un ami de confiance",g:"Avoir au moins une personne à qui je parle librement"},
+ {q:"Je maîtrise ma colère : je ne pèche pas sous son effet (paroles blessantes, menaces, violence, attitude passive-agressive).",l:"la maîtrise de la colère",a:"Repérer ce qui déclenche ma colère et prendre dix secondes de prière avant de répondre",g:"Plus aucun débordement de colère depuis trois mois"},
+ {q:"Je vis dans la paix et la joie, confiant(e) dans la souveraineté de Dieu.",l:"la paix et la joie",a:"Noter chaque soir trois sujets de reconnaissance",g:"Avoir rempli un carnet de reconnaissance"},
+ {q:"J'ai des amitiés solides qui me soutiennent.",l:"les amitiés de soutien",a:"Prendre chaque semaine des nouvelles d'un ami et participer aux activités fraternelles",g:"Avoir deux amitiés solides dans l'église"}],
+ alert:true,priv:"Quelles sont vos plus grandes peurs ? Quelles personnes ou situations vous angoissent ? Qu'est-ce qui pèse lourd sur vous en ce moment ?"},
+{k:'rel',t:'Santé relationnelle',s:'Relationnelle',def:"Des relations authentiques avec les croyants et les non-croyants, du temps de qualité, et la vérité dite avec amour pour prévenir et résoudre les conflits, surtout avec vos parents, vos leaders, votre conjoint et vos enfants.",refs:'Temps : Jean 3:22 · Vérité : Marc 12:14 · Humilité et pardon : Matthieu 11:29 ; Luc 23:34',
+ vs:['Romains 12:10','Éphésiens 4:15','Proverbes 27:17'],obs:["L'emploi du temps chargé",'Les conflits non réglés','La timidité'],
+ items:[
+ {q:"Mes relations avec mes parents et mes leaders sont saines.",l:"les relations avec vos parents et vos leaders",a:"Appeler mes parents chaque semaine et encourager mes leaders par une parole ou un geste",g:"Des relations apaisées avec mes parents et mes leaders"},
+ {q:"Je consacre un temps de qualité à mon conjoint.",c:'marie',l:"le temps avec votre conjoint",a:"Instaurer une soirée de couple par semaine et un temps de prière à deux",g:"Un rendez-vous de couple tenu chaque semaine"},
+ {q:"Je consacre un temps de qualité à mes enfants.",c:'enfants',l:"le temps avec vos enfants",a:"Consacrer un moment chaque jour à mes enfants et tenir un culte familial chaque semaine",g:"Un culte familial chaque semaine"},
+ {q:"J'ai des échanges réguliers avec les croyants de mon église.",l:"la communion avec les croyants",a:"M'engager dans un petit groupe ou un groupe de prière",g:"Participer à au moins trois rencontres par mois"},
+ {q:"Je suis authentique et transparent(e), sans chercher à paraître parfait(e).",l:"l'authenticité",a:"Choisir une personne de confiance à qui je dis la vérité sur mes luttes",g:"Avoir partagé mes luttes avec mon coach"},
+ {q:"J'entretiens des amitiés avec des non-croyants pour leur témoigner de Christ.",l:"les amitiés avec des non-croyants",a:"Prier pour trois personnes non croyantes et passer du temps avec elles",g:"Avoir partagé l'Évangile à ces trois personnes"},
+ {q:"J'ai un coach ou un partenaire de redevabilité à qui je parle de ma vie.",l:"la présence d'un coach ou d'un partenaire de redevabilité",a:"Demander un coach ou un partenaire de redevabilité",g:"Rencontrer mon coach au moins une fois par mois"}],
+ priv:"Vos relations avec le sexe opposé sont-elles irréprochables, physiquement et affectivement ? Quelles limites avez-vous fixées ?"},
+{k:'fin',t:'Santé financière',s:'Financière',def:"Vivre selon ses moyens, faire confiance à Dieu et Le remercier pour sa providence, être généreux et obéissant en intendant fidèle de ses biens.",refs:'Confiance en Dieu : Luc 8:1-3 · Intendant fidèle : Luc 16:1-13',
+ vs:['Proverbes 21:20','Philippiens 4:11-12','Luc 16:10'],obs:['Les dépenses imprévues','La pression familiale','Les revenus irréguliers'],
+ items:[
+ {q:"Je vis selon mes moyens.",l:"le fait de vivre selon vos moyens",a:"Établir un budget mensuel et noter toutes mes dépenses",g:"Ne plus dépenser au-delà de mon budget"},
+ {q:"Je suis généreux(se), sans négliger les besoins de ma famille.",l:"la générosité équilibrée",a:"Prévoir dans mon budget ce que je donne : dîme, offrandes et aide aux autres",g:"Donner avec régularité sans déséquilibrer mon foyer"},
+ {q:"Je vis dans le contentement plutôt que dans la convoitise.",l:"le contentement",a:"Rendre grâce chaque jour pour ce que j'ai et éviter les achats d'impulsion",g:"Plus aucun achat d'impulsion important"},
+ {q:"Je maîtrise mon endettement : pas de dettes, ou un plan clair pour les rembourser.",l:"la maîtrise de l'endettement",a:"Lister toutes mes dettes et rembourser d'abord la plus petite",g:"Avoir soldé au moins une dette"},
+ {q:"J'épargne et je prépare l'avenir (projets, terrain, retraite).",l:"l'épargne et la préparation de l'avenir",a:"Épargner 10 % de mes revenus chaque mois",g:"Avoir mis de côté l'équivalent de trois mois de dépenses"}],
+ priv:"Quelles sont vos dettes, et pourquoi ? Faut-il travailler autrement pour subvenir aux besoins de votre famille ? Quels sont vos projets pour l'avenir ?"},
+{k:'min',t:'Santé ministérielle et professionnelle',t2:'Service et vie professionnelle',s:'Ministère',def:"Être certain de l'appel de Dieu, travailler avec ardeur et diligence comme pour le Seigneur, tout en gardant l'équilibre : ne pas être esclave du travail.",refs:'Ouvrier qualifié : Marc 6:3 ; 1:22, 27 · Ouvrier diligent : Jean 5:17, 19 · Appelé et approuvé : Matthieu 3:13-17',
+ vs:['Colossiens 3:23','2 Timothée 2:15','Matthieu 9:37-38'],obs:['La surcharge de travail','Le découragement','Le manque de formation'],
+ items:[
+ {q:"Je suis certain(e) de l'appel de Dieu sur ma vie.",l:"la certitude de votre appel",a:"Prier et échanger avec mon accompagnateur pour discerner mon appel",g:"Savoir clairement où Dieu m'appelle à servir"},
+ {q:"Je travaille avec diligence, comme pour le Seigneur.",l:"la diligence au travail",a:"Planifier ma semaine chaque dimanche soir et tenir mes engagements",g:"Avoir tenu tous mes engagements de service"},
+ {q:"Je garde un équilibre : je ne suis pas esclave du travail.",l:"l'équilibre entre travail et repos",a:"Limiter mes heures de travail et protéger mes temps de famille et de repos",g:"Ne plus dépasser 50 heures de travail par semaine"},
+ {q:"Je me forme régulièrement (lectures, enseignements, formations).",l:"la formation continue",a:"Lire un livre chrétien par mois et suivre une formation biblique",g:"Avoir lu six livres et suivi une formation"},
+ {q:"Je transmets ce que je sais pour faire des disciples.",l:"la transmission",a:"Accompagner une personne plus jeune dans la foi",g:"Avoir accompagné un disciple pendant six mois"}],
+ extra:true,priv:"Votre compréhension et votre enseignement de la Bible sont-ils solides ? Qu'est-ce qui doit être renforcé ?"}];
+const ALERT_Q="Ces dernières semaines, vous êtes-vous senti(e) submergé(e) par le travail ou la vie, au point de désespérer ?";
+const ALERT_O=['Jamais','Parfois','Souvent','Presque tout le temps'];
+const ACC_T=['Coaching personnel avec un accompagnateur','Binôme de redevabilité','Coach spirituel','Petit groupe ou groupe de prière','Formation biblique ou ministérielle','Conseil conjugal ou familial','Conseil en gestion financière','Orientation vers un professionnel de santé'];
+const FREQ=['Chaque semaine','Toutes les 2 semaines','Une fois par mois','Une fois par trimestre','Seulement en cas de besoin'];
+const FMT=['En présentiel','Appel téléphonique','Appel WhatsApp','Messages WhatsApp','Autre'];
+const DISPO=['Matin','Après-midi','Soir','Week-end'];
+const PR_S=['Santé','Famille et foyer','Mariage ou désir d\u2019enfant','Emploi et finances','Études','Combat spirituel et délivrance','Ministère','Autre'];
+const PR_U=['Peut attendre','Cette semaine','Urgent'];
+const PR_W=['Que l\u2019on prie pour moi à distance','Un moment de prière ensemble','Une visite'];
+const PR_V=['Mon accompagnateur et le pasteur seulement','L\u2019équipe d\u2019intercession, sans mon nom','L\u2019équipe d\u2019intercession, avec mon nom','Toute l\u2019église en réunion de prière'];
+
+const CONF={sig:"L'équipe pastorale",code:'MEVAA-2027',cap:8,etape:'juin 2027',sous:'Bilan – suivi de ma croissance personnelle et perspectives',titres:['Pasteur','Assistant pasteur','Apôtre','Missionnaire']};
+let ACC=[],D=[];
+const accName=a=>a?a.titre+' '+a.pre+' '+a.nom:'';
+const visP=(h,p)=>h.items.map((it,j)=>({...it,j})).filter(it=>!it.c||(it.c==='marie'&&p.situ==='Marié(e)')||(it.c==='enfants'&&p.enf==='Oui'));
+const titleP=(h,p)=>h.t2&&p.min==='Non'?h.t2:h.t;
+const scoresOf=(ans,p)=>H.map(h=>{const v=visP(h,p).map(it=>ans[h.k+it.j]).filter(Boolean);return v.length?v.reduce((x,y)=>x+y,0)/v.length:0});
+const newDraft=()=>({step:0,p:{},a:{},alert:null,priv:{},talk:{},ex:{h:'',f:''},prios:[],plans:{},acc:{t:[],freq:'',fmt:'',fmtx:'',pref:'',deja:'',dispo:[]},accTouched:false,pr:{on:'',s:'',u:'',txt:'',w:'',v:''},eng:false});
+let S={scr:'login',user:null,ready:false,err:'',info:'',dr:newDraft(),dv:'home',open:null,tab:'dash',editAcc:null,delAcc:null,lf:{email:'',pw:''},sf:{},show:false,flash:'',busy:false,mine:null};
+const app=document.getElementById('app');
+const setSous=()=>document.getElementById('sous').textContent=CONF.sous;setSous();
+/* analyses */
+const niveau=m=>m>=4.2?'solide':m>=3.4?'bonne':m>=2.6?'en progression':m>=1.8?'fragile':'à reconstruire';
+const lst=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
+function itemsOf(h,rec){return visP(h,rec.p).map(it=>({...it,v:rec.ans[h.k+it.j]})).filter(it=>it.v)}
+function anaHab(h,rec,i){const m=rec.scores[i],its=itemsOf(h,rec),fmt=it=>`${it.l} (${it.v}/5)`;
+ const fo=its.filter(it=>it.v>=4).sort((a,b)=>b.v-a.v),fa=its.filter(it=>it.v<=2).sort((a,b)=>a.v-b.v),mo=its.filter(it=>it.v===3);
+ let t=`Votre moyenne de ${f1(m)} sur 5 traduit une situation ${niveau(m)} dans ce domaine. `;
+ if(fo.length)t+=`Elle s'appuie sur vos points forts : ${lst(fo.map(fmt))}. `;
+ if(fa.length)t+=`Elle est tirée vers le bas par ${lst(fa.map(fmt))}. `;
+ if(mo.length)t+=`Restent à consolider : ${lst(mo.map(fmt))}. `;
+ if(h.alert&&rec.alert)t+=`Vous avez aussi indiqué vous sentir souvent submergé(e) : votre accompagnateur vous contactera en priorité.`;
+ return {m,fo,fa,mo,t}}
+function anaGlobal(rec){const sc=rec.scores,o=H.map((h,i)=>({h,i,m:sc[i]})).sort((a,b)=>b.m-a.m),mean=sc.reduce((a,b)=>a+b,0)/6,gap=o[0].m-o[5].m;
+ const top=o.slice(0,2),bot=o.slice(-2).reverse();
+ const best=x=>{const it=itemsOf(x.h,rec).sort((a,b)=>b.v-a.v)[0];return it?it.l:''},worst=x=>{const it=itemsOf(x.h,rec).sort((a,b)=>a.v-b.v)[0];return it?it.l:''};
+ const eq=gap<1?'bien équilibrée':gap<1.8?'assez équilibrée':'déséquilibrée';
+ return {mean,top,bot,gap,eq,
+ forts:top.map(x=>`${x.h.s} (${f1(x.m)}) : vous êtes particulièrement solide sur ${best(x)}.`),
+ faibles:bot.map(x=>`${x.h.s} (${f1(x.m)}) : le point le plus fragile est ${worst(x)}.`),
+ synth:`Votre moyenne générale est de ${f1(mean)} sur 5. L'écart entre votre habitude la plus forte et la plus faible est de ${f1(gap)} point${gap>=2?'s':''} : votre roue est ${eq}. ${gap>=1.8?'Comme une roue voilée, un domaine très en retrait finit par freiner tous les autres ; c\u2019est là que vos efforts de 2027 porteront le plus de fruit.':'Continuez à cultiver vos forces tout en fortifiant les domaines plus faibles.'}`}}
+function defaultAcc(rec){const sc=rec.scores,ix=k=>H.findIndex(h=>h.k===k),it=(k,j)=>rec.ans[k+j],t=[ACC_T[0]],why=[`un accompagnement personnel pour vous suivre sur vos deux priorités`];
+ if(sc[ix('spi')]<3){t.push(ACC_T[3]);why.push('un groupe de prière pour soutenir votre vie spirituelle')}
+ if((it('rel',6)||5)<=2){t.push(ACC_T[1]);why.push('un binôme de redevabilité, car vous n\u2019avez pas encore de coach ou de partenaire')}
+ if(sc[ix('fin')]<3||rec.prios.includes('fin')){t.push(ACC_T[6]);why.push('un conseil en gestion financière, au vu de vos résultats financiers')}
+ if(rec.p.situ==='Marié(e)'&&(it('rel',1)||5)<=2){t.push(ACC_T[5]);why.push('un conseil conjugal, pour le temps de couple')}
+ if(sc[ix('min')]<3||rec.prios.includes('min')){t.push(ACC_T[4]);why.push('une formation biblique ou ministérielle')}
+ if(rec.alert){t.push(ACC_T[7]);why.push('une orientation possible vers un professionnel, car vous vous sentez souvent submergé(e)')}
+ const low=Math.min(...sc);const freq=rec.alert||low<2.5?FREQ[0]:low<3.2?FREQ[1]:FREQ[2];
+ why.push(`un rythme « ${freq.toLowerCase()} », adapté à ${rec.alert||low<2.5?'l\u2019urgence de certains points':low<3.2?'vos points à fortifier':'vos résultats déjà solides'}`);
+ return {t,freq,fmt:'En présentiel',pref:rec.sexe==='F'?'Une femme':'Un homme',why}}
+function wheel(sc){const cx=230,cy=150,R=100,pt=(i,r)=>{const a=-Math.PI/2+i*Math.PI/3;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+ const poly=f=>H.map((_,i)=>pt(i,f(i)).map(n=>n.toFixed(1)).join(',')).join(' ');
+ let g='';for(const k of [1,2,3,4,5])g+=`<polygon points="${poly(()=>R*k/5)}" fill="none" stroke="var(--line)"/>`;
+ H.forEach((_,i)=>{const[x,y]=pt(i,R);g+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)"/>`});
+ g+=`<polygon points="${poly(i=>R*sc[i]/5)}" fill="#5E0B15" fill-opacity=".16" stroke="#8E1B28" stroke-width="2"/>`;
+ H.forEach((h,i)=>{const[x,y]=pt(i,R*sc[i]/5);g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#B8913A"/>`;const[lx,ly]=pt(i,R+22);const an=Math.abs(lx-cx)<5?'middle':lx>cx?'start':'end';g+=`<text class="lbl" x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="${an}">${h.s} ${f1(sc[i])}</text>`});
+ return `<svg class="wheel" viewBox="0 0 460 290" role="img" aria-label="Roue de santé : ${H.map((h,i)=>h.s+' '+f1(sc[i])).join(', ')}">${g}</svg>`}
+const chip=(type,name,val,checked,lab)=>`<label class="chip"><input type="${type}" name="${name}" value="${esc(val)}" ${checked?'checked':''}>${esc(lab??val)}</label>`;
+function grp(label,name,opts,val){return `<fieldset style="border:0;padding:0;margin:0"><legend class="sm" style="margin-bottom:8px">${label}</legend><div class="opts">${opts.map(o=>chip('radio',name,o,val===o)).join('')}</div></fieldset>`}
+
+const curRec=()=>S.mine;
+/* rapport complet */
+function report(rec,mode){const g=anaGlobal(rec),a=rec.acc,acc=rec.accId!=null?ACC.find(x=>x.id===rec.accId):null;
+ return `<div class="card fr stack" id="rapport"><div><p class="mut sm" style="margin:0">Bilan de ${esc(rec.nom)} · ${esc(rec.date)}</p><h2>Mon bilan : <em class="or">suivi de ma croissance</em></h2></div>
+ ${wheel(rec.scores)}
+ <div class="rule"></div><h3>Analyse de votre roue de santé</h3><p>${esc(g.synth)}</p>
+ <div class="grid2"><div><p class="sm" style="margin:0 0 6px"><span class="pill p-ok">Points forts</span></p>${g.forts.map(x=>`<p class="sm" style="margin:4px 0">${esc(x)}</p>`).join('')}</div>
+ <div><p class="sm" style="margin:0 0 6px"><span class="pill p-gold">Points à fortifier</span></p>${g.faibles.map(x=>`<p class="sm" style="margin:4px 0">${esc(x)}</p>`).join('')}</div></div>
+ <div class="rule"></div><h3>Analyse détaillée de chaque habitude</h3>
+ ${H.map((h,i)=>{const r=anaHab(h,rec,i);return `<div class="hab"><h3>${esc(titleP(h,rec.p))}<span>${f1(r.m)} / 5 · ${niveau(r.m)}</span></h3><div class="bar" style="margin:8px 0"><i style="width:${r.m/5*100}%"></i></div><p class="sm" style="margin:0">${esc(r.t)}</p></div>`}).join('')}
+ <div class="rule"></div><h3>Mon plan pour 2027</h3>
+ ${rec.prios.map(k=>{const h=H.find(x=>x.k===k),pl=rec.plans[k]||{};return `<div class="hab"><h3>${esc(titleP(h,rec.p))}</h3><p class="sm" style="margin:4px 0"><b>Action :</b> ${esc(pl.a||'à préciser')}</p>${pl.j?`<p class="sm" style="margin:4px 0"><b>Objectif pour ${CONF.etape} :</b> ${esc(pl.j)}</p>`:''}${pl.v?`<p class="sm" style="margin:4px 0"><b>Verset d'appui :</b> ${esc(pl.v)}</p>`:''}${pl.o?`<p class="sm" style="margin:4px 0"><b>Obstacle à surveiller :</b> ${esc(pl.o)}</p>`:''}</div>`}).join('')}
+ <div class="rule"></div><h3>Mon accompagnement</h3><p class="sm">${a.t.map(esc).join(' · ')}<br>${esc(a.freq)} · ${esc(a.fmt==='Autre'?a.fmtx||'Autre':a.fmt)}${a.dispo&&a.dispo.length?' · disponible : '+esc(a.dispo.join(', ').toLowerCase()):''}<br>Accompagnateur : ${acc?esc(accName(acc)):'en cours d\u2019attribution'}</p>
+ ${rec.talk.length?`<p class="sm">Sujets que vous souhaitez aborder : ${rec.talk.map(k=>H.find(x=>x.k===k).s).join(', ')}.</p>`:''}
+ ${mode==='disc'?`<div class="rule"></div><p class="verse">Seigneur Jésus, je te remets cette année. Apprends-moi à demeurer en toi et à marcher comme tu as marché. Amen.</p>`:''}</div>`}
+
+function heroArt(){return `<div class="art"><svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#B8913A" stroke-width="1.2">${[20,40,60,80].map(r=>`<polygon points="${[0,1,2,3,4,5].map(i=>{const a=-Math.PI/2+i*Math.PI/3;return (100+r*Math.cos(a)).toFixed(1)+','+(100+r*Math.sin(a)).toFixed(1)}).join(' ')}"/>`).join('')}</g></svg>
+ <p style="margin:0 0 14px;color:#E6CFA0;font-size:14px">${esc(CONF.sous)}</p><h1>Marcher comme <em style="color:#E6CFA0">Lui</em></h1>
+ <p class="lead">Six habitudes saines de Jésus pour faire le point sur votre marche, choisir vos priorités et être accompagné(e) au fil de l'année.</p>
+ <p class="verse">« Celui qui dit qu'il demeure en lui doit marcher aussi comme il a marché lui-même. »<small>1 Jean 2:6, Louis Segond 1910</small></p></div>`}
+
+/* données */
+const ERR=e=>{const c=e&&e.code||'';return c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found')?'E-mail ou mot de passe incorrect.':c.includes('email-already-in-use')?'Un compte existe déjà avec cette adresse.':c.includes('weak-password')?'Le mot de passe doit contenir au moins 8 caractères.':c.includes('too-many-requests')?'Trop de tentatives. Réessayez dans quelques minutes.':c.includes('network')||c.includes('unavailable')?'Connexion Internet impossible. Vérifiez votre réseau et réessayez.':c.includes('permission')?'Action non autorisée pour ce compte.':'Une erreur est survenue. Réessayez.'};
+async function loadConf(){try{const s=await getDoc(doc(db,'config','eglise'));if(s.exists())Object.assign(CONF,s.data())}catch(e){}setSous()}
+async function loadAcc(){const s=await getDocs(collection(db,'accompagnateurs'));ACC=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.nom+a.pre).localeCompare(b.nom+b.pre))}
+async function loadData(){const u=S.user;await loadAcc();
+ if(u.role==='disc'){const s=await getDoc(doc(db,'bilans',u.uid));S.mine=s.exists()?{id:s.id,...s.data()}:null}
+ else if(u.role==='acc'){const s=await getDocs(query(collection(db,'bilans'),where('accId','==',u.uid)));D=s.docs.map(d=>({id:d.id,...d.data()}))}
+ else if(u.role==='admin'){const s=await getDocs(collection(db,'bilans'));D=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0))}}
+const dKey=()=>'mcl-draft-'+S.user.uid;
+function saveDraft(){if(!S.user||S.user.role!=='disc'||S.mine)return;try{localStorage.setItem(dKey(),JSON.stringify(S.dr))}catch(e){}}
+function loadDraft(){try{const v=localStorage.getItem(dKey());if(v)return{...newDraft(),...JSON.parse(v)}}catch(e){}return newDraft()}
+async function guard(fn){if(S.busy)return;S.busy=true;try{await fn()}catch(e){console.error(e);S.err=ERR(e);render()}finally{S.busy=false}}
+/* connexion */
+function loginScr(){app.style.padding='0';app.style.maxWidth='none';let f='';
+ if(S.scr==='login')f=`<div class="stack"><h2>Connexion</h2><p class="mut sm" style="margin-top:6px">Accédez à votre espace personnel.</p>
+ <div><label for="le">Adresse e-mail</label><input type="email" id="le" autocomplete="username" value="${esc(S.lf.email)}"></div>
+ <div><label for="lp">Mot de passe</label><div style="display:flex;gap:6px"><input type="${S.show?'text':'password'}" id="lp" autocomplete="current-password" value="${esc(S.lf.pw)}"><button id="eye" style="flex:none">${S.show?'Masquer':'Afficher'}</button></div></div>
+ ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}
+ <button class="pri" id="login" style="width:100%">Se connecter</button>
+ <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><button class="link" data-scr="forgot">Mot de passe oublié ?</button><button class="link" data-scr="signup">Créer mon compte</button></div></div>`;
+ if(S.scr==='signup'){const v=S.sf;f=`<div class="stack"><h2>Créer mon compte</h2><p class="mut sm" style="margin-top:6px">Le code de l'église est communiqué au culte.</p>
+ <div><label for="sn">Nom et prénom</label><input type="text" id="sn" autocomplete="name" value="${esc(v.nom||'')}"></div>
+ <div><label for="se">Adresse e-mail</label><input type="email" id="se" autocomplete="email" value="${esc(v.email||'')}"></div>
+ <div><label for="st">Numéro WhatsApp</label><input type="tel" id="st" autocomplete="tel" value="${esc(v.tel||'')}" placeholder="+229 01 00 00 00 00"></div>
+ <div><label for="sp">Mot de passe (8 caractères au moins)</label><input type="password" id="sp" autocomplete="new-password" value="${esc(v.pw||'')}"></div>
+ <div><label for="sp2">Confirmer le mot de passe</label><input type="password" id="sp2" autocomplete="new-password" value="${esc(v.pw2||'')}"></div>
+ <div><label for="sc">Code de l'église</label><input type="text" id="sc" value="${esc(v.code||'')}"></div>
+ ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}
+ <button class="pri" id="signup" style="width:100%">Créer mon compte</button><button class="link" data-scr="login">J'ai déjà un compte</button></div>`}
+ if(S.scr==='forgot')f=`<div class="stack"><h2>Mot de passe oublié</h2>${S.info?`<p class="note">${esc(S.info)}</p><button class="pri" data-scr="login" style="width:100%">Retour à la connexion</button>`:`<p class="mut sm">Saisissez votre adresse e-mail : vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+ <div><label for="fe">Adresse e-mail</label><input type="email" id="fe"></div>${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}<button class="pri" id="forgot" style="width:100%">Recevoir le lien</button><button class="link" data-scr="login">Retour à la connexion</button>`}</div>`;
+ app.innerHTML=`<div class="hero">${heroArt()}<div class="frm"><div>${f}</div></div></div>`}
+/* parcours disciple */
+const TOT=12;
+function disc(){const dr=S.dr,st=dr.step,rec=curRec();
+ if(rec)return discHome(rec);
+ let h='',nav=true,back=st>0;
+ const pv={p:dr.p,ans:dr.a,alert:dr.alert==='Souvent'||dr.alert==='Presque tout le temps',sexe:dr.p.sexe==='Une femme'?'F':'H',prios:dr.prios};pv.scores=scoresOf(dr.a,dr.p);
+ if(st===0){nav=false;h=`<div class="card fr stack"><h2>Bienvenue, <em class="or">bien-aimé(e) dans le Seigneur</em></h2>
+ <p>Ce temps de bilan vous aidera à regarder votre vie à la lumière des six habitudes saines de Jésus, à choisir vos priorités pour l'année et à dire l'accompagnement dont vous avez besoin. Il ne s'agit pas de vous juger, mais de vous encourager et de préparer les prochains pas.</p>
+ <p class="verse">« Celui qui dit qu'il demeure en lui doit marcher aussi comme il a marché lui-même. »<small>1 Jean 2:6, Louis Segond 1910</small></p>
+ <p class="mut sm">${esc(CONF.sig)}</p>
+ <div class="priv sm"><b>Confidentialité</b>Vos notes, vos objectifs et vos besoins seront lus uniquement par l'accompagnateur qui vous sera attribué et par le pasteur responsable. Les cadres de réflexion personnelle restent sur cet appareil et ne sont jamais envoyés.</div>
+ <p class="mut xs">Durée : 20 minutes environ. Votre progression est enregistrée sur cet appareil : vous pouvez vous arrêter et reprendre plus tard.</p>
+ <button class="pri" id="next" style="width:100%">Commencer mon bilan</button></div>`}
+ else if(st===1){h=`<div class="card stack"><p class="mut sm">Étape 1 · Vous connaître</p><h2>Votre profil</h2>
+ ${grp('Vous êtes','sexe',['Un homme','Une femme'],dr.p.sexe)}
+ ${grp('Situation familiale','situ',['Célibataire','Fiancé(e)','Marié(e)','Veuf / veuve','Divorcé(e)'],dr.p.situ)}
+ ${grp('Avez-vous des enfants ?','enf',['Oui','Non'],dr.p.enf)}
+ ${grp('Servez-vous dans un ministère ou un département de l\u2019église ?','min',['Oui','Non'],dr.p.min)}
+ ${grp('Depuis combien de temps êtes-vous converti(e) ?','anc',['Moins d\u2019un an','1 à 5 ans','Plus de 5 ans'],dr.p.anc)}</div>`}
+ else if(st>=2&&st<=7){const hb=H[st-2];h=`<div class="card"><p class="mut sm">Étape 2 · Habitude ${st-1} sur 6</p><h2>${esc(titleP(hb,dr.p))}</h2>
+ <p class="sm" style="margin:10px 0">${esc(hb.def)}</p><p class="refs"><b>Le modèle de Jésus</b> · ${esc(hb.refs)}</p>
+ <p class="mut xs" style="margin:14px 0 4px">Pour chaque phrase, indiquez à quel point elle décrit votre vie aujourd'hui.</p>
+ ${visP(hb,dr.p).map(it=>`<div class="q"><p>${esc(it.q)}</p><div class="scale" role="group" aria-label="${esc(it.q)}">${SC.map((l,n)=>`<button data-a="${hb.k+it.j}" data-n="${n+1}" aria-pressed="${dr.a[hb.k+it.j]===n+1}">${n+1}<small>${l}</small></button>`).join('')}</div></div>`).join('')}
+ ${hb.alert?`<div class="q"><p>${ALERT_Q}</p><div class="opts">${ALERT_O.map(o=>chip('radio','alert',o,dr.alert===o)).join('')}</div></div>`:''}
+ ${hb.extra?`<div class="q"><label for="hrs">Combien d'heures travaillez-vous par semaine, en moyenne ?</label><input type="number" id="hrs" min="0" max="120" value="${esc(dr.ex.h)}" style="max-width:140px"><label for="frm" style="display:block;margin-top:10px">De quelles formations pensez-vous avoir besoin ?</label><input type="text" id="frm" value="${esc(dr.ex.f)}"></div>`:''}
+ <div class="priv" style="margin-top:14px"><b>Réflexion personnelle · non envoyée</b><label for="pv" class="sm">${esc(hb.priv)}</label><textarea id="pv" style="margin-top:6px">${esc(dr.priv[hb.k]||'')}</textarea>
+ <label class="chip" style="margin-top:8px;background:transparent"><input type="checkbox" id="talk" ${dr.talk[hb.k]?'checked':''}>Je souhaite en parler avec mon accompagnateur</label></div></div>`}
+ else if(st===8){const g=anaGlobal(pv);h=`<div class="card fr stack"><p class="mut sm">Votre résultat</p><h2>Votre roue de santé</h2>${wheel(pv.scores)}
+ <p>${esc(g.synth)}</p>
+ <div class="grid2"><div><p style="margin:0 0 6px"><span class="pill p-ok">Points forts</span></p>${g.forts.map(x=>`<p class="sm" style="margin:4px 0">${esc(x)}</p>`).join('')}</div><div><p style="margin:0 0 6px"><span class="pill p-gold">Points à fortifier</span></p>${g.faibles.map(x=>`<p class="sm" style="margin:4px 0">${esc(x)}</p>`).join('')}</div></div>
+ <div class="rule"></div><h3>Ce qui explique chaque moyenne</h3>
+ ${H.map((hb,i)=>{const r=anaHab(hb,pv,i);return `<div class="hab"><h3>${esc(hb.s)}<span>${f1(r.m)} / 5 · ${niveau(r.m)}</span></h3><div class="bar" style="margin:8px 0"><i style="width:${r.m/5*100}%"></i></div><p class="sm" style="margin:0">${esc(r.t)}</p></div>`}).join('')}</div>`}
+ else if(st===9){if(!dr.prios.length)dr.prios=H.map((hb,i)=>[hb.k,pv.scores[i]]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(x=>x[0]);
+ h=`<div class="card stack"><p class="mut sm">Étape 3 · Mes perspectives</p><h2>Vos deux priorités</h2>
+ <p class="sm">Vos deux habitudes les plus faibles sont présélectionnées. Vous pouvez changer ce choix (deux au maximum). Pour chaque question, des propositions tirées de vos réponses vous sont faites : touchez-en une pour la reprendre, puis modifiez-la librement.</p>
+ <div class="opts">${H.map(hb=>chip('checkbox','prio',hb.k,dr.prios.includes(hb.k),hb.s)).join('')}</div>
+ ${dr.prios.map(k=>{const hb=H.find(x=>x.k===k),pl=dr.plans[k]||{},weak=visP(hb,dr.p).map(it=>({...it,v:dr.a[k+it.j]||3})).sort((a,b)=>a.v-b.v).slice(0,3);
+ const sg=(f,arr)=>`<div class="sug">${arr.map(x=>`<button data-sg="${k}|${f}|${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+ return `<div class="q stack"><h3>${esc(titleP(hb,dr.p))}</h3><p class="xs mut" style="margin:0">Vos points les plus faibles ici : ${esc(lst(weak.map(w=>w.l+' ('+w.v+'/5)')))}.</p>
+ <div><label for="a_${k}">Ce que je ferai concrètement</label>${sg('a',weak.map(w=>w.a))}<input type="text" id="a_${k}" data-pl="${k}" data-f="a" value="${esc(pl.a||'')}"></div>
+ <div><label for="j_${k}">Où je veux en être au point d'étape (${esc(CONF.etape)})</label>${sg('j',weak.map(w=>w.g))}<input type="text" id="j_${k}" data-pl="${k}" data-f="j" value="${esc(pl.j||'')}"></div>
+ <div><label for="v_${k}">Un verset pour m'appuyer</label>${sg('v',hb.vs)}<input type="text" id="v_${k}" data-pl="${k}" data-f="v" value="${esc(pl.v||'')}"></div>
+ <div><label for="o_${k}">Ce qui pourrait m'en empêcher</label>${sg('o',hb.obs)}<input type="text" id="o_${k}" data-pl="${k}" data-f="o" value="${esc(pl.o||'')}"></div></div>`}).join('')}</div>`}
+ else if(st===10){const A=dr.acc,da=defaultAcc(pv);if(!dr.accTouched){A.t=[...da.t];A.freq=da.freq;A.fmt=da.fmt;A.pref=da.pref}
+ h=`<div class="card stack"><p class="mut sm">Étape 4 · Accompagnement</p><h2>L'accompagnement dont vous avez besoin</h2>
+ <div class="priv"><b>Notre proposition, d'après vos résultats</b><ul class="sm" style="margin:4px 0 0;padding-left:18px">${da.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul><p class="xs mut" style="margin:8px 0 0">Les choix ci-dessous sont pré-remplis : modifiez-les librement selon vos souhaits.${dr.accTouched?' <button class="link" id="resetacc">Revenir à la proposition</button>':''}</p></div>
+ <div><p class="sm" style="margin:0 0 8px">Quel type d'accompagnement ? (plusieurs choix possibles)</p><div class="opts">${ACC_T.map(t=>chip('checkbox','at',t,A.t.includes(t))).join('')}</div></div>
+ ${grp('À quelle fréquence ?','freq',FREQ,A.freq)}
+ ${grp('Sous quelle forme ?','fmt',FMT,A.fmt)}
+ ${A.fmt==='Autre'?`<div><label for="fmtx">Précisez la forme souhaitée</label><input type="text" id="fmtx" value="${esc(A.fmtx)}"></div>`:''}
+ ${grp('Vous préférez être accompagné(e) par','pref',['Un homme','Une femme','Sans préférence'],A.pref)}
+ <p class="mut xs" style="margin-top:-6px">L'église privilégie un accompagnement entre personnes du même sexe.</p>
+ ${ACC.length?`<div><label for="deja">Êtes-vous déjà suivi(e) par l'un de nos accompagnateurs ?</label><select id="deja"><option value="">Non</option>${ACC.map(a=>`<option value="${esc(a.id)}" ${A.deja===a.id?'selected':''}>${esc(accName(a))}</option>`).join('')}</select></div>`:''}
+ <div><p class="sm" style="margin:0 0 8px">Vos disponibilités</p><div class="opts">${DISPO.map(t=>chip('checkbox','dispo',t,A.dispo.includes(t))).join('')}</div></div></div>`}
+ else if(st===11){h=prayerForm(false)}
+ else if(st===12){const g=anaGlobal(pv),A=dr.acc;h=`<div class="teaser"><p style="margin:0;color:#E6CFA0;font-size:14px">Votre bilan en un coup d'œil</p>
+ <p class="big" style="margin:6px 0 0">Force : ${g.top[0].h.s} · Défi : ${g.bot[0].h.s}</p>
+ <ul><li>Moyenne générale : ${f1(g.mean)} sur 5, roue ${g.eq}</li><li>${dr.prios.length} priorité${dr.prios.length>1?'s':''} pour l'année : ${dr.prios.map(k=>H.find(x=>x.k===k).s).join(' et ')}</li><li>Accompagnement ${esc(A.freq.toLowerCase())}, ${esc((A.fmt==='Autre'?A.fmtx||'autre forme':A.fmt).toLowerCase())}</li>${dr.pr.on==='Oui'?'<li>Une demande de prière confiée à votre accompagnateur</li>':''}</ul>
+ <p style="margin:14px 0 0;color:#F3E6CC">Votre bilan détaillé vous attend : six analyses commentées, l'explication de chaque moyenne et votre plan d'action. Il sera envoyé à <b>${esc(S.user.email)}</b> et téléchargeable en PDF.</p></div>
+ <div class="card stack" style="margin-top:16px"><h2>Mon engagement</h2>
+ <p class="verse">Seigneur Jésus, je te remets cette année. Merci pour le chemin parcouru. Apprends-moi à demeurer en toi et à marcher comme tu as marché. Fortifie-moi dans les priorités que j'ai choisies, et rends-moi humble pour recevoir l'aide de mes frères et sœurs. Amen.</p>
+ <label class="chip"><input type="checkbox" id="eng" ${dr.eng?'checked':''}>Je prends cet engagement devant Dieu</label></div>`}
+ const bars=Array.from({length:TOT},(_,i)=>`<i class="${i<st?'on':''}"></i>`).join('');
+ app.innerHTML=`<div class="col">${st>0?`<div class="prog" aria-label="Progression : étape ${st} sur ${TOT}">${bars}</div>`:''}${h}
+ ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}
+ ${nav?`<div class="nav">${back?'<button id="prev">Retour</button>':'<span></span>'}<button class="pri" id="next">${st===12?(S.busy?'Envoi en cours…':'Envoyer mon bilan'):'Suivant'}</button></div>`:''}</div>`;saveDraft()}
+function prayerForm(only){const P=S.dr.pr;return `<div class="card stack"><p class="mut sm">${only?'Disponible toute l\u2019année':'Étape 5 · Prière'}</p><h2>${only?'Demander la prière':'Avez-vous un besoin de prière ?'}</h2>
+ <p class="verse">« Priez les uns pour les autres. »<small>Jacques 5:16, Louis Segond 1910</small></p>
+ ${only?'':grp('Souhaitez-vous que l\u2019on prie pour vous ?','on',['Oui','Pas pour le moment'],P.on)}
+ ${only||P.on==='Oui'?`${grp('Sujet','prs',PR_S,P.s)}
+ <div><label for="prt">Votre demande, dans vos mots</label><textarea id="prt">${esc(P.txt)}</textarea></div>
+ ${grp('Urgence','pru',PR_U,P.u)}${grp('Vous souhaitez','prw',PR_W,P.w)}${grp('Qui peut connaître votre demande ?','prv',PR_V,P.v)}`:''}</div>`}
+
+function discHome(rec){const acc=rec.accId?ACC.find(a=>a.id===rec.accId):null,v=S.dv;
+ if(v==='rapport'){app.innerHTML=`<div class="col stack"><button id="home" class="noprint">← Mon espace</button>${S.flash?`<p class="note noprint">${esc(S.flash)}</p>`:''}<div class="opts noprint"><button class="gold" id="pdf">Télécharger en PDF</button>${EMAILJS.serviceId?'<button id="mail">Recevoir par e-mail</button>':''}</div><p class="xs mut noprint" id="pdfmsg"></p>${report(rec,'disc')}</div>`;return}
+ if(v==='priere'){app.innerHTML=`<div class="col stack"><button id="home">← Mon espace</button>${prayerForm(true)}${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}<button class="pri" id="prsend" style="width:100%">Envoyer ma demande</button></div>`;return}
+ if(v==='mesprieres'){app.innerHTML=`<div class="col stack"><button id="home">← Mon espace</button><div class="card stack"><h2>Mes demandes de prière</h2>${rec.prayers.length?rec.prayers.map((p,i)=>`<div class="hab"><p style="margin:0"><b>${esc(PR_S[p.s])}</b> · ${esc(p.date)} · <span class="pill ${p.st.startsWith('Exaucée')?'p-ok':p.st==='En attente'?'p-gold':'p-blue'}">${esc(p.st)}</span></p><p class="sm" style="margin:6px 0">${esc(p.txt)}</p>${p.tem?`<p class="verse" style="font-size:17px">${esc(p.tem)}</p>`:''}${p.st.startsWith('Exaucée')?'':`<details><summary class="sm" style="cursor:pointer;color:var(--goldt)">Ma prière est exaucée</summary><label for="tm${i}" class="sm">Votre témoignage (facultatif)</label><textarea id="tm${i}"></textarea><button data-exa="${i}" style="margin-top:6px">Rendre grâce</button></details>`}</div>`).join(''):'<p class="mut">Aucune demande pour l\u2019instant.</p>'}</div></div>`;return}
+ app.innerHTML=`<div class="stack">${S.flash?`<p class="note">${esc(S.flash)}</p>`:''}<div><p class="mut sm" style="margin:0">Mon espace</p><h2>Que la paix soit avec vous, <em class="or">${esc((rec.nom||'').split(' ')[0])}</em></h2></div>
+ <div class="home">
+ <button class="tile" data-dv="rapport"><span class="mut xs">Envoyé le ${esc(rec.date)}</span><b>Mon bilan</b><span class="sm">Ma roue, l'analyse de chaque habitude et mon plan pour l'année.</span></button>
+ <button class="tile" data-dv="priere"><span class="mut xs">Toute l'année</span><b>Demander la prière</b><span class="sm">Confier un sujet à mon accompagnateur ou à l'équipe d'intercession.</span></button>
+ <button class="tile" data-dv="mesprieres"><span class="mut xs">${rec.prayers.length} demande${rec.prayers.length>1?'s':''}</span><b>Mes demandes de prière</b><span class="sm">Suivre les réponses et partager un témoignage.</span></button>
+ <div class="tile"><span class="mut xs">Mon accompagnateur</span><b>${acc?esc(accName(acc)):'En cours d\u2019attribution'}</b><span class="sm">${acc?'Il ou elle vous contactera sur WhatsApp pour vos entretiens.':'Vous serez informé(e) dès son attribution.'}</span></div>
+ <button class="tile" disabled><span class="mut xs">Ouvre le 1er juin 2027</span><b>Point d'étape</b><span class="sm">Refaire le bilan et comparer votre roue avec celle de départ.</span></button></div></div>`}
+/* accompagnateur */
+function badges(d){let b='';if(d.alert)b+='<span class="pill p-bad">Se sent submergé(e)</span> ';const pw=(d.prayers||[]).filter(p=>p.st==='En attente');if(pw.length)b+=`<span class="pill ${pw.some(p=>p.u===2)?'p-bad':'p-gold'}">Prière${pw.some(p=>p.u===2)?' urgente':''}</span> `;if((d.talk||[]).length)b+='<span class="pill p-blue">Souhaite parler</span> ';return b}
+const prio=d=>d.alert||(d.prayers||[]).some(p=>p.u===2&&p.st==='En attente');
+function fiche(d,canLog){return `<div class="stack"><div class="row" style="border:0;padding:0"><h2>${esc(d.nom)}</h2><button id="close">Fermer</button></div><p style="margin:0">${badges(d)}</p>
+ <p class="sm mut" style="margin:0">${esc(d.email)}${d.tel?' · WhatsApp : '+esc(d.tel):''}</p>
+ ${d.prayers.length?`<div class="card stack"><h3>Demandes de prière</h3>${d.prayers.map((p,i)=>`<div class="hab"><p style="margin:0"><b>${esc(PR_S[p.s])} · ${esc(PR_U[p.u])}</b> · ${esc(p.date)}</p><p class="sm" style="margin:4px 0">${esc(p.txt)}</p><p class="xs mut" style="margin:0">Souhaite : ${esc(PR_W[p.w])} · Visibilité : ${esc(PR_V[p.v])}</p><p class="sm" style="margin:6px 0 0">Statut : <b>${esc(p.st)}</b> ${canLog&&p.st==='En attente'?`<button data-prayed="${i}" style="margin-left:8px">Marquer « prié »</button>`:''}</p>${p.tem?`<p class="verse" style="font-size:17px">${esc(p.tem)}</p>`:''}</div>`).join('')}</div>`:''}
+ ${report(d,'acc')}
+ <div class="card stack"><h3>Comptes rendus d'entretien</h3>${d.cr.length?d.cr.map(c=>`<div class="log"><b>${esc(c.d)}</b> · ${esc(c.t)}<br><span class="mut">Prochaine étape : ${esc(c.n)}</span></div>`).join(''):'<p class="sm mut">Aucun entretien enregistré pour l\u2019instant.</p>'}
+ ${canLog?`<div class="grid2"><div><label for="crd">Date</label><input type="date" id="crd"></div><div><label for="crt">Thème abordé</label><input type="text" id="crt"></div></div><div><label for="crn">Prochaine étape</label><input type="text" id="crn"></div><button class="pri" id="crs">Enregistrer le compte rendu</button><p class="err" id="crerr" hidden>Indiquez la date et le thème.</p>`:''}</div></div>`}
+function accView(){const me=ACC.find(a=>a.id===S.user.uid);
+ const mine=D.slice().sort((a,b)=>prio(b)-prio(a)),o=S.open&&D.find(d=>d.id===S.open);
+ app.innerHTML=`<div class="stack"><div><p class="mut sm" style="margin:0">Espace accompagnateur</p><h2>${esc(me?accName(me):S.user.nom)}</h2></div>${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}
+ <div class="grid2"><div class="card"><h3>Mes disciples · ${mine.length}/${CONF.cap}</h3>${mine.length?mine.map(d=>`<div class="row"><button class="link" data-open="${esc(d.id)}">${esc(d.nom)}</button><span>${badges(d)}<span class="xs mut">${esc(d.acc.freq)}</span></span></div>`).join(''):'<p class="mut sm">Aucun disciple ne vous est encore attribué.</p>'}<p style="margin-top:12px"><button id="reload">Actualiser</button></p></div>
+ ${o?fiche(o,true):'<div class="card"><p class="mut">Choisissez un disciple pour ouvrir son bilan, ses demandes de prière et noter vos entretiens.</p></div>'}</div></div>`}
+/* administration */
+const load=a=>D.filter(d=>d.accId===a.id).length;
+function suggest(d){if(d.acc.deja&&ACC.find(a=>a.id===d.acc.deja))return ACC.find(a=>a.id===d.acc.deja);const sx=d.acc.pref==='Un homme'?'H':d.acc.pref==='Une femme'?'F':d.sexe;
+ const c=ACC.filter(a=>a.sexe===sx&&load(a)<CONF.cap).sort((a,b)=>load(a)-load(b));return c[0]||ACC.slice().sort((a,b)=>load(a)-load(b))[0]}
+function adminView(){const tabs=[['dash','Tableau de bord'],['accs','Accompagnateurs'],['conf','Paramètres']];
+ let h=`<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('')}</div>${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}`;
+ if(S.tab==='dash'){const n=D.length,todo=D.filter(d=>!d.accId),al=D.filter(prio),prs=D.reduce((s,d)=>s+d.prayers.filter(p=>p.st==='En attente').length,0),avg=H.map((_,i)=>n?D.reduce((s,d)=>s+d.scores[i],0)/n:0),o=S.open&&D.find(d=>d.id===S.open);
+ h+=`<div class="stack"><div class="kpis"><div class="kpi"><span class="sm mut">Bilans reçus</span><b>${n}</b></div><div class="kpi"><span class="sm mut">À attribuer</span><b>${todo.length}</b></div><div class="kpi"><span class="sm mut">À contacter en priorité</span><b style="color:var(--bad)">${al.length}</b></div><div class="kpi"><span class="sm mut">Prières en attente</span><b>${prs}</b></div></div>
+ ${o?fiche(o,false):''}
+ ${n?`<div class="grid2"><div class="card stack"><h3>À attribuer</h3>${ACC.length?(todo.length?todo.map(d=>{const s=suggest(d);return `<div class="row"><div><button class="link" data-open="${esc(d.id)}">${esc(d.nom)}</button><br>${badges(d)}</div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;width:100%"><select data-sel="${esc(d.id)}" style="flex:1" aria-label="Accompagnateur pour ${esc(d.nom)}">${ACC.map(a=>`<option value="${esc(a.id)}" ${a.id===s.id?'selected':''}>${esc(accName(a))} · ${a.sexe} (${load(a)}/${CONF.cap})</option>`).join('')}</select><button class="pri" data-asg="${esc(d.id)}">Attribuer</button></div></div>`}).join(''):'<p class="mut sm">Tous les disciples ont un accompagnateur.</p>'):'<p class="mut sm">Ajoutez d\u2019abord un accompagnateur.</p>'}
+ <p class="xs mut">La suggestion respecte le souhait du disciple, le même sexe et la charge de chacun.</p></div>
+ <div class="card stack"><h3>À contacter en priorité</h3>${al.length?al.map(d=>`<div class="row"><button class="link" data-open="${esc(d.id)}">${esc(d.nom)}</button><span>${badges(d)}</span></div>`).join(''):'<p class="mut sm">Aucune alerte.</p>'}
+ <h3>Moyenne de l'église</h3><div class="bars">${H.map((hb,i)=>`<span>${hb.s}</span><div class="bar"><i style="width:${avg[i]/5*100}%"></i></div><span>${f1(avg[i])}</span>`).join('')}</div></div></div>
+ <div class="card stack"><h3>Tous les disciples</h3><table class="t stack-t"><thead><tr><th>Disciple</th><th>Accompagnateur</th><th>Fréquence</th><th>Moyenne</th></tr></thead><tbody>${D.map(d=>`<tr><td><button class="link" data-open="${esc(d.id)}">${esc(d.nom)}</button></td><td>${d.accId?esc(accName(ACC.find(a=>a.id===d.accId))||'Accompagnateur supprimé'):'<span class="pill p-gold">À attribuer</span>'}</td><td>${esc(d.acc.freq)}</td><td>${f1(d.scores.reduce((a,b)=>a+b,0)/6)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="card"><p class="mut">Aucun bilan reçu pour l'instant. Partagez le lien de l'application et le code de l'église (${esc(CONF.code)}) aux disciples.</p></div>`}
+ <p><button id="reload">Actualiser</button></p></div>`}
+ if(S.tab==='accs'){const e=S.editAcc!=null?(S.editAcc==='new'?{nom:'',pre:'',sexe:'',titre:CONF.titres[0],email:'',tel:''}:ACC.find(a=>a.id===S.editAcc)):null;
+ h+=`<div class="stack">${e?`<div class="card fr stack"><h3>${S.editAcc==='new'?'Ajouter un accompagnateur':'Modifier l\u2019accompagnateur'}</h3>
+ <div class="grid2"><div><label for="an">Nom</label><input type="text" id="an" value="${esc(e.nom)}"></div><div><label for="ap">Prénom</label><input type="text" id="ap" value="${esc(e.pre)}"></div></div>
+ <div class="grid2"><div><label for="at">Dénomination</label><select id="at">${CONF.titres.map(t=>`<option ${t===e.titre?'selected':''}>${esc(t)}</option>`).join('')}</select></div>${grp('Sexe','asx',['Homme','Femme'],e.sexe==='H'?'Homme':e.sexe==='F'?'Femme':'')}</div>
+ <div class="grid2"><div><label for="ae">Adresse e-mail (identifiant de connexion)</label><input type="email" id="ae" value="${esc(e.email)}" ${S.editAcc==='new'?'':'disabled'}></div><div><label for="aw">Numéro WhatsApp</label><input type="tel" id="aw" value="${esc(e.tel)}"></div></div>
+ <div class="opts"><button class="pri" id="accsave">${S.busy?'Enregistrement…':S.editAcc==='new'?'Ajouter':'Enregistrer'}</button><button id="acccancel">Annuler</button></div>
+ <p class="xs mut">${S.editAcc==='new'?'Un e-mail lui sera envoyé pour qu\u2019il ou elle choisisse son mot de passe.':'L\u2019adresse e-mail sert d\u2019identifiant et ne peut pas être modifiée ici.'}</p></div>`:`<div><button class="pri" id="accnew">Ajouter un accompagnateur</button></div>`}
+ ${S.flash?`<p class="note">${esc(S.flash)}</p>`:''}
+ <div class="card">${ACC.length?`<table class="t stack-t"><thead><tr><th>Accompagnateur</th><th>Sexe</th><th>E-mail</th><th>Disciples</th><th></th></tr></thead><tbody>
+ ${ACC.map(a=>`<tr><td><b>${esc(accName(a))}</b></td><td>${a.sexe==='H'?'Homme':'Femme'}</td><td>${esc(a.email)}</td><td>${load(a)}/${CONF.cap}</td><td>${S.delAcc===a.id?`<span class="sm">Supprimer ? ${load(a)?`Ses ${load(a)} disciple(s) repasseront « à attribuer ».`:''}</span><br><button data-delok="${esc(a.id)}" class="pri" style="margin-top:4px">Confirmer</button> <button data-delno="1">Annuler</button>`:`<button data-edit="${esc(a.id)}">Modifier</button> <button data-del="${esc(a.id)}">Supprimer</button> <button data-inv="${esc(a.id)}">Renvoyer l'invitation</button>`}</td></tr>`).join('')}
+ </tbody></table>`:'<p class="mut">Aucun accompagnateur pour l\u2019instant.</p>'}</div></div>`}
+ if(S.tab==='conf'){h+=`<div class="grid2"><div class="card stack"><h3>Église</h3>
+ <div><label for="sig">Signature des messages</label><select id="sig">${["L'équipe pastorale",'Vos responsables',"Le ministère d'accompagnement"].map(s=>`<option ${s===CONF.sig?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+ <div class="grid2"><div><label for="cd">Code d'église</label><input type="text" id="cd" value="${esc(CONF.code)}"></div><div><label for="cap">Plafond par accompagnateur</label><input type="number" id="cap" min="1" max="30" value="${CONF.cap}"></div></div>
+ <button class="pri" id="confsave">Enregistrer</button>${S.flash?`<p class="note">${esc(S.flash)}</p>`:''}</div>
+ <div class="card stack"><h3>Dénominations des accompagnateurs</h3><div class="opts">${CONF.titres.map((t,i)=>`<span class="chip" style="cursor:default">${esc(t)} <button data-rmt="${i}" aria-label="Retirer ${esc(t)}" style="min-height:28px;padding:0 8px;border:0">×</button></span>`).join('')}</div>
+ <div style="display:flex;gap:6px"><input type="text" id="nt" placeholder="Évangéliste"><button id="addt" style="flex:none">Ajouter</button></div></div></div>`}
+ app.innerHTML=`<div class="stack"><div><p class="mut sm" style="margin:0">Administration</p><h2>Campagne <em class="or">Bilan 2027</em></h2></div>${h}</div>`}
+function render(){app.style.padding='';app.style.maxWidth='';const w=document.getElementById('who');
+ if(!S.ready){app.innerHTML='<p class="load">Chargement…</p>';return}
+ if(!S.user){w.innerHTML='';return loginScr()}
+ w.innerHTML=`${esc(S.user.nom||S.user.email)}<br><button id="logout">Se déconnecter</button>`;
+ if(S.user.role==='disc')disc();else if(S.user.role==='acc')accView();else if(S.user.role==='admin')adminView();
+ else app.innerHTML=`<div class="col card stack"><h2>Compte inactif</h2><p>Ce compte n'a pas (ou plus) accès à l'application. Contactez le responsable de l'église.</p></div>`}
+/* validation */
+function check(){const dr=S.dr,st=dr.step;
+ if(st===1){for(const k of ['sexe','situ','enf','min','anc'])if(!dr.p[k])return'Répondez à toutes les questions du profil.'}
+ if(st>=2&&st<=7){const hb=H[st-2];if(visP(hb,dr.p).some(it=>!dr.a[hb.k+it.j]))return'Choisissez une note pour chaque phrase.';if(hb.alert&&!dr.alert)return'Répondez à la question sur le sentiment d\u2019être submergé(e).'}
+ if(st===9){if(!dr.prios.length)return'Choisissez au moins une priorité.';if(dr.prios.some(k=>!(dr.plans[k]?.a||'').trim()))return'Indiquez une action concrète pour chaque priorité.'}
+ if(st===10){const A=dr.acc;if(!A.t.length||!A.freq||!A.fmt||!A.pref)return'Choisissez le type, la fréquence, la forme et votre préférence.';if(A.fmt==='Autre'&&!A.fmtx.trim())return'Précisez la forme d\u2019accompagnement souhaitée.'}
+ if(st===11){const P=dr.pr;if(!P.on)return'Indiquez si vous avez un besoin de prière.';if(P.on==='Oui'&&(!P.s||!P.txt.trim()||!P.u||!P.w||!P.v))return'Complétez votre demande de prière.'}
+ if(st===12&&!dr.eng)return'Cochez votre engagement pour envoyer.';return''}
+const prObj=P=>({s:PR_S.indexOf(P.s),u:PR_U.indexOf(P.u),txt:P.txt.trim(),w:PR_W.indexOf(P.w),v:PR_V.indexOf(P.v),st:'En attente',date:today()});
+async function submit(){const dr=S.dr,u=S.user,sexe=dr.p.sexe==='Une femme'?'F':'H';
+ const rec={nom:u.nom,email:u.email,tel:u.tel||'',sexe,p:{...dr.p},ans:{...dr.a},prios:[...dr.prios],plans:JSON.parse(JSON.stringify(dr.plans)),acc:JSON.parse(JSON.stringify(dr.acc)),ex:{...dr.ex},accId:null,alert:dr.alert==='Souvent'||dr.alert==='Presque tout le temps',talk:Object.keys(dr.talk).filter(k=>dr.talk[k]),prayers:dr.pr.on==='Oui'?[prObj(dr.pr)]:[],cr:[],date:today(),ts:Date.now()};
+ rec.scores=scoresOf(rec.ans,rec.p);
+ await setDoc(doc(db,'bilans',u.uid),rec);S.mine={id:u.uid,...rec};S.dv='rapport';
+ const sent=await sendMail(S.mine);S.flash=sent?`Votre bilan a été envoyé à ${u.email}. Pensez à vérifier vos courriers indésirables.`:'Votre bilan est enregistré. Vous pouvez le télécharger en PDF ci-dessous.'}
+function mailHtml(rec){const g=anaGlobal(rec);return `<h2 style="font-family:Georgia,serif;color:#5E0B15">Mon bilan – Marcher comme Lui</h2><p>${esc(g.synth)}</p><p><b>Points forts :</b><br>${g.forts.map(esc).join('<br>')}</p><p><b>Points à fortifier :</b><br>${g.faibles.map(esc).join('<br>')}</p>${H.map((h,i)=>`<p><b>${esc(titleP(h,rec.p))} – ${f1(rec.scores[i])}/5</b><br>${esc(anaHab(h,rec,i).t)}</p>`).join('')}<h3 style="color:#5E0B15">Mon plan pour l'année</h3>${rec.prios.map(k=>{const h=H.find(x=>x.k===k),pl=rec.plans[k]||{};return `<p><b>${esc(h.s)}</b><br>Action : ${esc(pl.a||'')}${pl.j?'<br>Objectif pour '+esc(CONF.etape)+' : '+esc(pl.j):''}${pl.v?'<br>Verset : '+esc(pl.v):''}</p>`}).join('')}<p><b>Accompagnement :</b> ${esc(rec.acc.t.join(', '))} – ${esc(rec.acc.freq)}</p>`}
+async function sendMail(rec){if(!EMAILJS.serviceId||!window.emailjs)return false;try{await emailjs.send(EMAILJS.serviceId,EMAILJS.templateId,{to_email:rec.email,to_name:rec.nom,contenu:mailHtml(rec)},{publicKey:EMAILJS.publicKey});return true}catch(e){console.error(e);return false}}
+const emailOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+const randPw=()=>Array.from(crypto.getRandomValues(new Uint8Array(18)),b=>'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%56]).join('')+'!7a';
+async function createAccUser(email){const sec=initializeApp(FB,'sec'+Date.now());try{const sa=getAuth(sec);const c=await createUserWithEmailAndPassword(sa,email,randPw());const uid=c.user.uid;await signOut(sa);return uid}finally{await deleteApp(sec)}}
+/* événements */
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const dr=S.dr;
+ if(t.dataset.scr){S.scr=t.dataset.scr;S.err='';S.info='';render();return}
+ if(t.id==='eye'){S.lf={email:document.getElementById('le').value,pw:document.getElementById('lp').value};S.show=!S.show;render();return}
+ if(t.id==='login')return guard(async()=>{const em=document.getElementById('le').value.trim().toLowerCase(),pw=document.getElementById('lp').value;S.lf={email:em,pw:''};
+  if(!em||!pw){S.err='Saisissez votre e-mail et votre mot de passe.';render();return}S.err='';t.textContent='Connexion…';await signInWithEmailAndPassword(auth,em,pw)});
+ if(t.id==='signup')return guard(async()=>{const v=S.sf={nom:document.getElementById('sn').value.trim(),email:document.getElementById('se').value.trim().toLowerCase(),tel:document.getElementById('st').value.trim(),pw:document.getElementById('sp').value,pw2:document.getElementById('sp2').value,code:document.getElementById('sc').value.trim()};
+  S.err=!v.nom||!v.email||!v.tel?'Renseignez votre nom, votre e-mail et votre numéro WhatsApp.':!emailOk(v.email)?'Cette adresse e-mail n\u2019est pas valide.':v.pw.length<8?'Le mot de passe doit contenir au moins 8 caractères.':v.pw!==v.pw2?'Les deux mots de passe ne correspondent pas.':v.code.toUpperCase()!==String(CONF.code).toUpperCase()?'Ce code d\u2019église n\u2019est pas reconnu.':'';
+  if(S.err){render();return}t.textContent='Création…';S.pending={nom:v.nom,tel:v.tel,code:CONF.code};await createUserWithEmailAndPassword(auth,v.email,v.pw);S.sf={}});
+ if(t.id==='forgot')return guard(async()=>{const em=document.getElementById('fe').value.trim();if(!emailOk(em)){S.err='Saisissez une adresse e-mail valide.';render();return}
+  try{await sendPasswordResetEmail(auth,em)}catch(e){if(!String(e.code).includes('user-not-found'))throw e}S.err='';S.info=`Si un compte existe pour ${em}, un lien de réinitialisation vient d'y être envoyé. Pensez à vérifier vos courriers indésirables.`;render()});
+ if(t.id==='logout'){S.scr='login';S.lf={email:'',pw:''};signOut(auth);return}
+ if(t.dataset.a){dr.a[t.dataset.a]=+t.dataset.n;t.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));S.err='';saveDraft();return}
+ if(t.dataset.sg){const[k,f,...r]=t.dataset.sg.split('|');(dr.plans[k]??={})[f]=r.join('|');const inp=document.getElementById(f+'_'+k);if(inp){inp.value=dr.plans[k][f];inp.focus()}saveDraft();return}
+ if(t.id==='next'){S.err=check();if(S.err){render();return}if(dr.step===12)return guard(async()=>{render();await submit();try{localStorage.removeItem(dKey())}catch(e){}render();window.scrollTo(0,0)});dr.step++;render();window.scrollTo(0,0);return}
+ if(t.id==='prev'){S.err='';dr.step--;render();window.scrollTo(0,0);return}
+ if(t.id==='resetacc'){dr.accTouched=false;render();return}
+ if(t.dataset.dv){S.dv=t.dataset.dv;S.flash='';S.err='';if(S.dv==='priere')S.dr.pr={on:'Oui',s:'',u:'',txt:'',w:'',v:''};render();window.scrollTo(0,0);return}
+ if(t.id==='home'){S.dv='home';S.flash='';S.err='';render();return}
+ if(t.id==='pdf'){const m=document.getElementById('pdfmsg');if(!window.html2pdf){m.textContent='Le module PDF n\u2019est pas encore chargé. Réessayez dans quelques secondes.';return}m.textContent='Préparation du PDF…';document.body.classList.add('pdfmode');
+  html2pdf().set({margin:[10,8,10,8],filename:'Mon-bilan-Marcher-comme-Lui.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:'.hab'}}).from(document.getElementById('rapport')).save().then(()=>{m.textContent='PDF téléchargé.';document.body.classList.remove('pdfmode')}).catch(()=>{m.textContent='Le PDF n\u2019a pas pu être créé.';document.body.classList.remove('pdfmode')});return}
+ if(t.id==='mail')return guard(async()=>{t.textContent='Envoi…';const ok=await sendMail(S.mine);S.flash=ok?`Le bilan a été envoyé à ${S.user.email}.`:'L\u2019e-mail n\u2019a pas pu être envoyé. Téléchargez le PDF.';render()});
+ if(t.id==='prsend')return guard(async()=>{const P=S.dr.pr;if(!P.s||!P.txt.trim()||!P.u||!P.w||!P.v){S.err='Complétez votre demande de prière.';render();return}const pr=[prObj(P),...S.mine.prayers];await updateDoc(doc(db,'bilans',S.user.uid),{prayers:pr});S.mine.prayers=pr;S.err='';S.dv='home';S.flash=P.u==='Urgent'?'Votre demande est transmise et signalée comme urgente à votre accompagnateur et au pasteur.':'Votre demande est transmise. Votre accompagnateur vous fera signe.';render()});
+ if(t.dataset.exa)return guard(async()=>{const i=+t.dataset.exa,pr=JSON.parse(JSON.stringify(S.mine.prayers));pr[i].st='Exaucée le '+today();pr[i].tem=document.getElementById('tm'+i).value.trim();await updateDoc(doc(db,'bilans',S.user.uid),{prayers:pr});S.mine.prayers=pr;render()});
+ if(t.dataset.open){S.open=t.dataset.open;render();window.scrollTo(0,0);return}
+ if(t.id==='close'){S.open=null;render();return}
+ if(t.id==='reload')return guard(async()=>{S.err='';await loadData();render()});
+ if(t.dataset.prayed)return guard(async()=>{const d=D.find(x=>x.id===S.open),pr=JSON.parse(JSON.stringify(d.prayers));pr[+t.dataset.prayed].st='Prié le '+today();await updateDoc(doc(db,'bilans',d.id),{prayers:pr});d.prayers=pr;render()});
+ if(t.id==='crs')return guard(async()=>{const dd=document.getElementById('crd').value,th=document.getElementById('crt').value.trim(),nx=document.getElementById('crn').value.trim();if(!dd||!th){document.getElementById('crerr').hidden=false;return}const d=D.find(x=>x.id===S.open),cr=[...d.cr,{d:dd.split('-').reverse().join('/'),t:th,n:nx||'à définir'}];await updateDoc(doc(db,'bilans',d.id),{cr});d.cr=cr;render()});
+ if(t.dataset.asg)return guard(async()=>{const d=D.find(x=>x.id===t.dataset.asg),v=app.querySelector(`[data-sel="${CSS.escape(t.dataset.asg)}"]`).value;await updateDoc(doc(db,'bilans',d.id),{accId:v});d.accId=v;render()});
+ if(t.dataset.tab){S.tab=t.dataset.tab;S.err='';S.flash='';S.editAcc=null;S.delAcc=null;S.open=null;render();return}
+ if(t.id==='accnew'){S.editAcc='new';S.err='';S.flash='';render();return}
+ if(t.dataset.edit){S.editAcc=t.dataset.edit;S.err='';S.flash='';render();window.scrollTo(0,0);return}
+ if(t.id==='acccancel'){S.editAcc=null;S.err='';render();return}
+ if(t.id==='accsave')return guard(async()=>{const g=id=>document.getElementById(id).value.trim(),sx=app.querySelector('input[name=asx]:checked'),v={nom:g('an').toUpperCase(),pre:g('ap'),titre:g('at'),tel:g('aw'),sexe:sx?(sx.value==='Homme'?'H':'F'):''};
+  if(S.editAcc==='new'){v.email=g('ae').toLowerCase();S.err=!v.nom||!v.pre||!v.sexe||!v.email?'Renseignez le nom, le prénom, le sexe et l\u2019e-mail.':!emailOk(v.email)?'Cette adresse e-mail n\u2019est pas valide.':ACC.some(a=>a.email===v.email)?'Cette adresse e-mail est déjà utilisée.':'';if(S.err){render();return}
+   S.err='';render();const uid=await createAccUser(v.email);await setDoc(doc(db,'users',uid),{email:v.email,nom:accName(v),role:'acc'});await setDoc(doc(db,'accompagnateurs',uid),v);await sendPasswordResetEmail(auth,v.email);S.flash=`${accName(v)} a été ajouté(e). Un e-mail a été envoyé à ${v.email} pour choisir son mot de passe.`}
+  else{if(!v.nom||!v.pre||!v.sexe){S.err='Renseignez le nom, le prénom et le sexe.';render();return}await updateDoc(doc(db,'accompagnateurs',S.editAcc),v);await updateDoc(doc(db,'users',S.editAcc),{nom:accName(v)});S.flash=`${accName(v)} a été mis(e) à jour.`}
+  S.editAcc=null;await loadAcc();render()});
+ if(t.dataset.inv)return guard(async()=>{const a=ACC.find(x=>x.id===t.dataset.inv);await sendPasswordResetEmail(auth,a.email);S.flash=`Un nouvel e-mail a été envoyé à ${a.email}.`;render()});
+ if(t.dataset.del){S.delAcc=t.dataset.del;S.flash='';render();return}
+ if(t.dataset.delno){S.delAcc=null;render();return}
+ if(t.dataset.delok)return guard(async()=>{const id=t.dataset.delok,a=ACC.find(x=>x.id===id);for(const d of D.filter(d=>d.accId===id)){await updateDoc(doc(db,'bilans',d.id),{accId:null});d.accId=null}await setDoc(doc(db,'users',id),{role:'inactif'},{merge:true});await deleteDoc(doc(db,'accompagnateurs',id));S.delAcc=null;S.flash=`${accName(a)} a été supprimé(e) et ne peut plus se connecter.`;await loadAcc();render()});
+ if(t.id==='confsave')return guard(async()=>{const c=document.getElementById('cd').value.trim(),cap=Math.max(1,+document.getElementById('cap').value||8);CONF.sig=document.getElementById('sig').value;if(c)CONF.code=c;CONF.cap=cap;await setDoc(doc(db,'config','eglise'),{sig:CONF.sig,code:CONF.code,cap:CONF.cap},{merge:true});S.flash='Paramètres enregistrés.';render()});
+ if(t.id==='addt')return guard(async()=>{const v=document.getElementById('nt').value.trim();if(!v){S.err='Saisissez une dénomination.';render();return}if(CONF.titres.some(x=>x.toLowerCase()===v.toLowerCase())){S.err='Cette dénomination existe déjà.';render();return}const ti=[...CONF.titres,v];await setDoc(doc(db,'config','eglise'),{titres:ti},{merge:true});CONF.titres=ti;S.err='';render()});
+ if(t.dataset.rmt)return guard(async()=>{const tt=CONF.titres[+t.dataset.rmt];if(ACC.some(a=>a.titre===tt)){S.err=`« ${tt} » est encore utilisé par un accompagnateur : modifiez-le d'abord.`;render();return}const ti=CONF.titres.filter(x=>x!==tt);await setDoc(doc(db,'config','eglise'),{titres:ti},{merge:true});CONF.titres=ti;S.err='';render()});});
+app.addEventListener('input',e=>{const t=e.target,id=t.id,dr=S.dr;if(!S.user)return;
+ if(id==='pv')dr.priv[H[dr.step-2].k]=t.value;else if(id==='hrs')dr.ex.h=t.value;else if(id==='frm')dr.ex.f=t.value;else if(id==='prt')dr.pr.txt=t.value;else if(id==='fmtx')dr.acc.fmtx=t.value;else if(t.dataset.pl){(dr.plans[t.dataset.pl]??={})[t.dataset.f]=t.value}else return;saveDraft()});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='lp'||e.target.id==='le')){e.preventDefault();document.getElementById('login').click()}});
+app.addEventListener('change',e=>{const t=e.target,n=t.name,id=t.id,dr=S.dr;if(!S.user)return;S.err='';
+ if(['sexe','situ','enf','min','anc'].includes(n))dr.p[n]=t.value;
+ else if(n==='alert')dr.alert=t.value;
+ else if(id==='talk')dr.talk[H[dr.step-2].k]=t.checked;
+ else if(n==='prio'){const on=[...app.querySelectorAll('input[name=prio]:checked')].map(x=>x.value);if(on.length>2){t.checked=false;S.err='Deux priorités au maximum.';render();return}dr.prios=on;render()}
+ else if(n==='at'){dr.accTouched=true;dr.acc.t=[...app.querySelectorAll('input[name=at]:checked')].map(x=>x.value)}
+ else if(n==='dispo')dr.acc.dispo=[...app.querySelectorAll('input[name=dispo]:checked')].map(x=>x.value);
+ else if(n==='freq'){dr.accTouched=true;dr.acc.freq=t.value}else if(n==='fmt'){dr.accTouched=true;dr.acc.fmt=t.value;render()}else if(n==='pref'){dr.accTouched=true;dr.acc.pref=t.value}else if(id==='deja')dr.acc.deja=t.value;
+ else if(n==='on'){dr.pr.on=t.value;render()}else if(n==='prs')dr.pr.s=t.value;else if(n==='pru')dr.pr.u=t.value;else if(n==='prw')dr.pr.w=t.value;else if(n==='prv')dr.pr.v=t.value;
+ else if(id==='eng')dr.eng=t.checked;else return;saveDraft()});
+/* démarrage */
+await loadConf();
+onAuthStateChanged(auth,async u=>{S.err='';S.flash='';S.open=null;S.mine=null;D=[];
+ if(!u){S.user=null;S.ready=true;S.scr=S.scr==='signup'||S.scr==='forgot'?S.scr:'login';render();return}
+ S.ready=false;render();
+ try{let s=await getDoc(doc(db,'users',u.uid));
+  if(!s.exists()&&S.pending){await setDoc(doc(db,'users',u.uid),{email:u.email,nom:S.pending.nom,tel:S.pending.tel,role:'disc',code:S.pending.code});S.pending=null;s=await getDoc(doc(db,'users',u.uid))}
+  S.scr='login';const d=s.exists()?s.data():{role:'aucun'};S.user={uid:u.uid,email:u.email,...d};
+  if(S.user.role==='disc')S.dr=loadDraft();
+  await loadData();S.dv=S.mine?'home':'home';S.tab='dash'}
+ catch(e){console.error(e);S.user={uid:u.uid,email:u.email,role:'aucun'};S.err=ERR(e)}
+ S.ready=true;render();window.scrollTo(0,0)});
+</script>
+</body>
+</html>
