@@ -284,13 +284,12 @@ function loginScr(){app.style.padding='0';app.style.maxWidth='none';let f='';
  ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}
  <button class="pri" id="login" style="width:100%">Se connecter</button>
  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><button class="link" data-scr="forgot">Mot de passe oublié ?</button><button class="link" data-scr="signup">Créer mon compte</button></div></div>`;
- if(S.scr==='signup'){const v=S.sf;f=`<div class="stack"><h2>Créer mon compte</h2><p class="mut sm" style="margin-top:6px">Le code de l'église est communiqué au culte.</p>
+ if(S.scr==='signup'){const v=S.sf;f=`<div class="stack"><h2>Créer mon compte</h2><p class="mut sm" style="margin-top:6px">Quelques informations pour ouvrir votre espace personnel.</p>
  <div><label for="sn">Nom et prénom</label><input type="text" id="sn" autocomplete="name" value="${esc(v.nom||'')}"></div>
  <div><label for="se">Adresse e-mail</label><input type="email" id="se" autocomplete="email" value="${esc(v.email||'')}"></div>
  <div><label for="st">Numéro WhatsApp</label><input type="tel" id="st" autocomplete="tel" value="${esc(v.tel||'')}" placeholder="+229 01 00 00 00 00"></div>
  <div><label for="sp">Mot de passe (8 caractères au moins)</label><input type="password" id="sp" autocomplete="new-password" value="${esc(v.pw||'')}"></div>
  <div><label for="sp2">Confirmer le mot de passe</label><input type="password" id="sp2" autocomplete="new-password" value="${esc(v.pw2||'')}"></div>
- <div><label for="sc">Code de l'église</label><input type="text" id="sc" value="${esc(v.code||'')}"></div>
  ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}
  <button class="pri" id="signup" style="width:100%">Créer mon compte</button><button class="link" data-scr="login">J'ai déjà un compte</button></div>`}
  if(S.scr==='forgot')f=`<div class="stack"><h2>Mot de passe oublié</h2>${S.info?`<p class="note">${esc(S.info)}</p><button class="pri" data-scr="login" style="width:100%">Retour à la connexion</button>`:`<p class="mut sm">Saisissez votre adresse e-mail : vous recevrez un lien pour choisir un nouveau mot de passe.</p>
@@ -408,7 +407,7 @@ function adminView(){const tabs=[['dash','Tableau de bord'],['accs','Accompagnat
  <p class="xs mut">La suggestion respecte le souhait du disciple, le même sexe et la charge de chacun.</p></div>
  <div class="card stack"><h3>À contacter en priorité</h3>${al.length?al.map(d=>`<div class="row"><button class="link" data-open="${esc(d.id)}">${esc(d.nom)}</button><span>${badges(d)}</span></div>`).join(''):'<p class="mut sm">Aucune alerte.</p>'}
  <h3>Moyenne de l'église</h3><div class="bars">${H.map((hb,i)=>`<span>${hb.s}</span><div class="bar"><i style="width:${avg[i]/5*100}%"></i></div><span>${f1(avg[i])}</span>`).join('')}</div></div></div>
- <div class="card stack"><h3>Tous les disciples</h3><table class="t stack-t"><thead><tr><th>Disciple</th><th>Accompagnateur</th><th>Fréquence</th><th>Moyenne</th></tr></thead><tbody>${D.map(d=>`<tr><td><button class="link" data-open="${esc(d.id)}">${esc(d.nom)}</button></td><td>${d.accId?esc(accName(ACC.find(a=>a.id===d.accId))||'Accompagnateur supprimé'):'<span class="pill p-gold">À attribuer</span>'}</td><td>${esc(d.acc.freq)}</td><td>${f1(d.scores.reduce((a,b)=>a+b,0)/6)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="card"><p class="mut">Aucun bilan reçu pour l'instant. Partagez le lien de l'application et le code de l'église (${esc(CONF.code)}) aux disciples.</p></div>`}
+ <div class="card stack"><h3>Tous les disciples</h3><table class="t stack-t"><thead><tr><th>Disciple</th><th>Accompagnateur</th><th>Fréquence</th><th>Moyenne</th></tr></thead><tbody>${D.map(d=>`<tr><td><button class="link" data-open="${esc(d.id)}">${esc(d.nom)}</button></td><td>${d.accId?esc(accName(ACC.find(a=>a.id===d.accId))||'Accompagnateur supprimé'):'<span class="pill p-gold">À attribuer</span>'}</td><td>${esc(d.acc.freq)}</td><td>${f1(d.scores.reduce((a,b)=>a+b,0)/6)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="card"><p class="mut">Aucun bilan reçu pour l'instant. Partagez le lien de l'application aux disciples : chacun crée son compte et remplit son bilan.</p></div>`}
  <p><button id="reload">Actualiser</button></p></div>`}
  if(S.tab==='accs'){const e=S.editAcc!=null?(S.editAcc==='new'?{nom:'',pre:'',sexe:'',titre:CONF.titres[0],email:'',tel:''}:ACC.find(a=>a.id===S.editAcc)):null;
  h+=`<div class="stack">${e?`<div class="card fr stack"><h3>${S.editAcc==='new'?'Ajouter un accompagnateur':'Modifier l\u2019accompagnateur'}</h3>
@@ -423,7 +422,7 @@ function adminView(){const tabs=[['dash','Tableau de bord'],['accs','Accompagnat
  </tbody></table>`:'<p class="mut">Aucun accompagnateur pour l\u2019instant.</p>'}</div></div>`}
  if(S.tab==='conf'){h+=`<div class="grid2"><div class="card stack"><h3>Église</h3>
  <div><label for="sig">Signature des messages</label><select id="sig">${["L'équipe pastorale",'Vos responsables',"Le ministère d'accompagnement"].map(s=>`<option ${s===CONF.sig?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
- <div class="grid2"><div><label for="cd">Code d'église</label><input type="text" id="cd" value="${esc(CONF.code)}"></div><div><label for="cap">Plafond par accompagnateur</label><input type="number" id="cap" min="1" max="30" value="${CONF.cap}"></div></div>
+ <div><label for="cap">Plafond de disciples par accompagnateur</label><input type="number" id="cap" min="1" max="30" value="${CONF.cap}" style="max-width:160px"></div>
  <button class="pri" id="confsave">Enregistrer</button>${S.flash?`<p class="note">${esc(S.flash)}</p>`:''}</div>
  <div class="card stack"><h3>Dénominations des accompagnateurs</h3><div class="opts">${CONF.titres.map((t,i)=>`<span class="chip" style="cursor:default">${esc(t)} <button data-rmt="${i}" aria-label="Retirer ${esc(t)}" style="min-height:28px;padding:0 8px;border:0">×</button></span>`).join('')}</div>
  <div style="display:flex;gap:6px"><input type="text" id="nt" placeholder="Évangéliste"><button id="addt" style="flex:none">Ajouter</button></div></div></div>`}
@@ -459,9 +458,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='eye'){S.lf={email:document.getElementById('le').value,pw:document.getElementById('lp').value};S.show=!S.show;render();return}
  if(t.id==='login')return guard(async()=>{const em=document.getElementById('le').value.trim().toLowerCase(),pw=document.getElementById('lp').value;S.lf={email:em,pw:''};
   if(!em||!pw){S.err='Saisissez votre e-mail et votre mot de passe.';render();return}S.err='';t.textContent='Connexion…';await signInWithEmailAndPassword(auth,em,pw)});
- if(t.id==='signup')return guard(async()=>{const v=S.sf={nom:document.getElementById('sn').value.trim(),email:document.getElementById('se').value.trim().toLowerCase(),tel:document.getElementById('st').value.trim(),pw:document.getElementById('sp').value,pw2:document.getElementById('sp2').value,code:document.getElementById('sc').value.trim()};
-  S.err=!v.nom||!v.email||!v.tel?'Renseignez votre nom, votre e-mail et votre numéro WhatsApp.':!emailOk(v.email)?'Cette adresse e-mail n\u2019est pas valide.':v.pw.length<8?'Le mot de passe doit contenir au moins 8 caractères.':v.pw!==v.pw2?'Les deux mots de passe ne correspondent pas.':v.code.toUpperCase()!==String(CONF.code).toUpperCase()?'Ce code d\u2019église n\u2019est pas reconnu.':'';
-  if(S.err){render();return}t.textContent='Création…';S.pending={nom:v.nom,tel:v.tel,code:CONF.code};await createUserWithEmailAndPassword(auth,v.email,v.pw);S.sf={}});
+ if(t.id==='signup')return guard(async()=>{const v=S.sf={nom:document.getElementById('sn').value.trim(),email:document.getElementById('se').value.trim().toLowerCase(),tel:document.getElementById('st').value.trim(),pw:document.getElementById('sp').value,pw2:document.getElementById('sp2').value};
+  S.err=!v.nom||!v.email||!v.tel?'Renseignez votre nom, votre e-mail et votre numéro WhatsApp.':!emailOk(v.email)?'Cette adresse e-mail n\u2019est pas valide.':v.pw.length<8?'Le mot de passe doit contenir au moins 8 caractères.':v.pw!==v.pw2?'Les deux mots de passe ne correspondent pas.':'';
+  if(S.err){render();return}t.textContent='Création…';S.pending={nom:v.nom,tel:v.tel};await createUserWithEmailAndPassword(auth,v.email,v.pw);S.sf={}});
  if(t.id==='forgot')return guard(async()=>{const em=document.getElementById('fe').value.trim();if(!emailOk(em)){S.err='Saisissez une adresse e-mail valide.';render();return}
   try{await sendPasswordResetEmail(auth,em)}catch(e){if(!String(e.code).includes('user-not-found'))throw e}S.err='';S.info=`Si un compte existe pour ${em}, un lien de réinitialisation vient d'y être envoyé. Pensez à vérifier vos courriers indésirables.`;render()});
  if(t.id==='logout'){S.scr='login';S.lf={email:'',pw:''};signOut(auth);return}
@@ -496,7 +495,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.del){S.delAcc=t.dataset.del;S.flash='';render();return}
  if(t.dataset.delno){S.delAcc=null;render();return}
  if(t.dataset.delok)return guard(async()=>{const id=t.dataset.delok,a=ACC.find(x=>x.id===id);for(const d of D.filter(d=>d.accId===id)){await updateDoc(doc(db,'bilans',d.id),{accId:null});d.accId=null}await setDoc(doc(db,'users',id),{role:'inactif'},{merge:true});await deleteDoc(doc(db,'accompagnateurs',id));S.delAcc=null;S.flash=`${accName(a)} a été supprimé(e) et ne peut plus se connecter.`;await loadAcc();render()});
- if(t.id==='confsave')return guard(async()=>{const c=document.getElementById('cd').value.trim(),cap=Math.max(1,+document.getElementById('cap').value||8);CONF.sig=document.getElementById('sig').value;if(c)CONF.code=c;CONF.cap=cap;await setDoc(doc(db,'config','eglise'),{sig:CONF.sig,code:CONF.code,cap:CONF.cap},{merge:true});S.flash='Paramètres enregistrés.';render()});
+ if(t.id==='confsave')return guard(async()=>{const cap=Math.max(1,+document.getElementById('cap').value||8);CONF.sig=document.getElementById('sig').value;CONF.cap=cap;await setDoc(doc(db,'config','eglise'),{sig:CONF.sig,cap:CONF.cap},{merge:true});S.flash='Paramètres enregistrés.';render()});
  if(t.id==='addt')return guard(async()=>{const v=document.getElementById('nt').value.trim();if(!v){S.err='Saisissez une dénomination.';render();return}if(CONF.titres.some(x=>x.toLowerCase()===v.toLowerCase())){S.err='Cette dénomination existe déjà.';render();return}const ti=[...CONF.titres,v];await setDoc(doc(db,'config','eglise'),{titres:ti},{merge:true});CONF.titres=ti;S.err='';render()});
  if(t.dataset.rmt)return guard(async()=>{const tt=CONF.titres[+t.dataset.rmt];if(ACC.some(a=>a.titre===tt)){S.err=`« ${tt} » est encore utilisé par un accompagnateur : modifiez-le d'abord.`;render();return}const ti=CONF.titres.filter(x=>x!==tt);await setDoc(doc(db,'config','eglise'),{titres:ti},{merge:true});CONF.titres=ti;S.err='';render()});});
 app.addEventListener('input',e=>{const t=e.target,id=t.id,dr=S.dr;if(!S.user)return;
@@ -518,7 +517,7 @@ onAuthStateChanged(auth,async u=>{S.err='';S.flash='';S.open=null;S.mine=null;D=
  if(!u){S.user=null;S.ready=true;S.scr=S.scr==='signup'||S.scr==='forgot'?S.scr:'login';render();return}
  S.ready=false;render();
  try{let s=await getDoc(doc(db,'users',u.uid));
-  if(!s.exists()&&S.pending){await setDoc(doc(db,'users',u.uid),{email:u.email,nom:S.pending.nom,tel:S.pending.tel,role:'disc',code:S.pending.code});S.pending=null;s=await getDoc(doc(db,'users',u.uid))}
+  if(!s.exists()&&S.pending){await setDoc(doc(db,'users',u.uid),{email:u.email,nom:S.pending.nom,tel:S.pending.tel,role:'disc'});S.pending=null;s=await getDoc(doc(db,'users',u.uid))}
   S.scr='login';const d=s.exists()?s.data():{role:'aucun'};S.user={uid:u.uid,email:u.email,...d};
   if(S.user.role==='disc')S.dr=loadDraft();
   await loadData();S.dv=S.mine?'home':'home';S.tab='dash'}

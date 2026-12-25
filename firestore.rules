@@ -6,8 +6,6 @@ service cloud.firestore {
     function role() { return exists(uref()) ? get(uref()).data.role : 'aucun'; }
     function isAdmin() { return signed() && role() == 'admin'; }
     function isAcc() { return signed() && role() == 'acc'; }
-    function cfg() { return /databases/$(database)/documents/config/eglise; }
-    function codeOk(c) { return (!exists(cfg()) && c == 'MEVAA-2027') || (exists(cfg()) && c == get(cfg()).data.code); }
 
     match /config/{d} {
       allow read: if true;
@@ -16,7 +14,7 @@ service cloud.firestore {
     match /users/{uid} {
       allow read: if signed() && (request.auth.uid == uid || isAdmin());
       allow create: if isAdmin()
-        || (signed() && request.auth.uid == uid && request.resource.data.role == 'disc' && codeOk(request.resource.data.code));
+        || (signed() && request.auth.uid == uid && request.resource.data.role == 'disc');
       allow update: if isAdmin()
         || (signed() && request.auth.uid == uid && request.resource.data.role == resource.data.role);
       allow delete: if isAdmin();
