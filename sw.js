@@ -1,4 +1,7 @@
-const VERSION='mcl-v4';
+const VERSION='mcl-v5';
+try{importScripts('https://www.gstatic.com/firebasejs/12.6.0/firebase-app-compat.js','https://www.gstatic.com/firebasejs/12.6.0/firebase-messaging-compat.js');
+ firebase.initializeApp({apiKey:"AIzaSyCbmHnojgqC_D0XiHQ5ljY3ZSR5xzbKIi0",authDomain:"marcher-comme-lui.firebaseapp.com",projectId:"marcher-comme-lui",storageBucket:"marcher-comme-lui.firebasestorage.app",messagingSenderId:"580473077805",appId:"1:580473077805:web:c731bd471638f1df3f78a4"});
+ firebase.messaging();}catch(e){}
 const SHELL=['./','index.html','logo.jpg','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','bible/index.json','bible/themes.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)))});
 self.addEventListener('message',e=>{if(e.data==='skipWaiting')self.skipWaiting()});
