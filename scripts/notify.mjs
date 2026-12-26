@@ -1,8 +1,9 @@
 // Envoi des notifications de « Marcher comme Lui » (exécuté par GitHub Actions toutes les 10 minutes)
 import admin from 'firebase-admin';
 const raw=process.env.FIREBASE_SERVICE_ACCOUNT;
-if(!raw){console.log('Secret FIREBASE_SERVICE_ACCOUNT absent : rien à faire.');process.exit(0)}
-admin.initializeApp({credential:admin.credential.cert(JSON.parse(raw))});
+admin.initializeApp(raw
+  ? {credential:admin.credential.cert(JSON.parse(raw))}
+  : {credential:admin.credential.applicationDefault(),projectId:process.env.GOOGLE_CLOUD_PROJECT||'marcher-comme-lui'});
 const db=admin.firestore(),fcm=admin.messaging();
 const SITE='https://dine97.github.io/marcher-comme-lui/';
 const users=new Map();(await db.collection('users').get()).forEach(d=>users.set(d.id,d.data()));
