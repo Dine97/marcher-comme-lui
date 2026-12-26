@@ -6,7 +6,13 @@
 <title>Marcher comme Lui</title>
 <meta name="description" content="Bilan – suivi de ma croissance personnelle et perspectives. Mission Évangélique des Actes des Apôtres.">
 <meta name="theme-color" content="#5E0B15">
-<link rel="icon" href="logo.jpg">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Marcher comme Lui">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -105,6 +111,10 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th,table.t td
 @media print{.top .who,.noprint{display:none}body{background:#fff}}
 </style>
 <style>.hab{break-inside:avoid}
+#pwa,#upd{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:0 10px max(10px,env(safe-area-inset-bottom));display:none}#upd{top:0;bottom:auto;padding-top:max(8px,env(safe-area-inset-top))}
+#pwa.on,#upd.on{display:block}.pin{max-width:520px;margin:auto;background:var(--card);border:1px solid var(--gold);border-top:3px solid var(--gold);padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 -6px 30px rgba(0,0,0,.18)}
+@media(prefers-reduced-motion:no-preference){#pwa.on .pin{animation:pup .3s ease-out}@keyframes pup{from{transform:translateY(30px);opacity:0}}}
+
 .bkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}.bkb{text-align:left;font-size:15px;padding:8px 10px}
 .chg{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}.chg button{padding:8px 0}
 .rhead{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rhead .bt{font-weight:600}
@@ -460,7 +470,8 @@ function adminView(){const amAcc=ACC.some(a=>a.id===S.user.uid);const tabs=[['da
  <div class="card stack"><h3>Dénominations des accompagnateurs</h3><div class="opts">${CONF.titres.map((t,i)=>`<span class="chip" style="cursor:default">${esc(t)} <button data-rmt="${i}" aria-label="Retirer ${esc(t)}" style="min-height:28px;padding:0 8px;border:0">×</button></span>`).join('')}</div>
  <div style="display:flex;gap:6px"><input type="text" id="nt" placeholder="Évangéliste"><button id="addt" style="flex:none">Ajouter</button></div></div></div>`}
  app.innerHTML=`<div class="stack"><div><p class="mut sm" style="margin:0">Administration</p><h2>Campagne <em class="or">Bilan 2027</em></h2></div>${h}</div>`}
-function render(){app.style.padding='';app.style.maxWidth='';const w=document.getElementById('who');
+function render(){renderCore();if(typeof pwaMaybe==='function'&&S.ready)setTimeout(pwaMaybe,1200)}
+function renderCore(){app.style.padding='';app.style.maxWidth='';const w=document.getElementById('who');
  if(S.bible)return bibleView();
  if(!S.ready){app.innerHTML='<p class="load">Chargement…</p>';return}
  if(!S.user){w.innerHTML='<button id="openbible">La Bible</button>';return loginScr()}
@@ -494,7 +505,7 @@ function bibleView(){const w=document.getElementById('who');if(!S.user)w.innerHT
  <h2>La <em class="or">Bible</em></h2><div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-btab="${k}" aria-selected="${B.tab===k}">${l}</button>`).join('')}</div>${B.msg?`<p class="err">${esc(B.msg)}</p>`:''}`;
  if(B.tab==='lire'){
   if(B.mode==='books'||!B.b){const grid=t=>BIDX.map((x,i)=>x[2]===t?`<button class="bkb" data-bk="${i+1}">${esc(x[0])}</button>`:'').join('');
-   h+=`${B.b?`<button class="gold" data-bk="${B.b}" data-goc="${B.c}">Reprendre : ${esc(BIDX[B.b-1]?BIDX[B.b-1][0]:'')} ${B.c}</button>`:''}<h3>Ancien Testament</h3><div class="bkg">${grid('OT')}</div><h3>Nouveau Testament</h3><div class="bkg">${grid('NT')}</div>`}
+   h+=`${B.b?`<button class="gold" data-bk="${B.b}" data-goc="${B.c}">Reprendre : ${esc(BIDX[B.b-1]?BIDX[B.b-1][0]:'')} ${B.c}</button>`:''}${lsGet('mcl-bible-off')?'<p class="sm" style="color:var(--ok)">✓ Toute la Bible est disponible sur cet appareil, même sans connexion.</p>':'<div class="priv"><b>Lire sans connexion</b><span class="sm">Téléchargez toute la Bible une fois (environ 4 Mo) pour la lire partout, même sans Internet.</span><div style="margin-top:8px"><button id="boff">Télécharger toute la Bible</button> <span class="xs mut" id="boffmsg"></span></div></div>'}<h3>Ancien Testament</h3><div class="bkg">${grid('OT')}</div><h3>Nouveau Testament</h3><div class="bkg">${grid('NT')}</div>`}
   else if(B.mode==='chapters'){const n=BIDX[B.b-1][1];h+=`<div class="row" style="border:0;padding:0"><h3>${esc(BIDX[B.b-1][0])}</h3><button data-bmode="books">Tous les livres</button></div><div class="chg">${Array.from({length:n},(_,i)=>`<button data-ch="${i+1}">${i+1}</button>`).join('')}</div>`}
   else{const bk=BK[B.b],ch=bk?bk[B.c-1]:null,inHl=(c,v)=>{if(!B.hl)return false;const[a,b,c2,d]=B.hl;const x=c*1000+v;return x>=a*1000+b&&x<=c2*1000+d};
    h+=`<div class="rhead"><button data-bmode="books" class="bt">${esc(BIDX[B.b-1][0])}</button><button data-bmode="chapters" class="bt">Chapitre ${B.c}</button><span style="flex:1"></span><button id="fsm" aria-label="Réduire le texte">A−</button><button id="fsp" aria-label="Agrandir le texte">A+</button></div>
@@ -643,6 +654,44 @@ app.addEventListener('change',e=>{const t=e.target,n=t.name,id=t.id,dr=S.dr;if(!
  else if(n==='freq'){dr.accTouched=true;dr.acc.freq=t.value}else if(n==='fmt'){dr.accTouched=true;dr.acc.fmt=[...app.querySelectorAll('input[name=fmt]:checked')].map(x=>x.value);render()}else if(n==='pref'){dr.accTouched=true;dr.acc.pref=t.value}else if(id==='deja')dr.acc.deja=t.value;
  else if(n==='on'){dr.pr.on=t.value;render()}else if(n==='prs')dr.pr.s=[...app.querySelectorAll('input[name=prs]:checked')].map(x=>x.value);else if(n==='pru')dr.pr.u=t.value;else if(n==='prw')dr.pr.w=[...app.querySelectorAll('input[name=prw]:checked')].map(x=>x.value);else if(n==='prv')dr.pr.v=t.value;
  else if(id==='eng')dr.eng=t.checked;else return;saveDraft()});
+/* ===== Application installable (PWA) ===== */
+let deferredPrompt=null,newSW=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const pwaBox=document.createElement('div');pwaBox.id='pwa';pwaBox.setAttribute('role','dialog');pwaBox.setAttribute('aria-label','Installer l\u2019application');document.body.appendChild(pwaBox);
+const updBox=document.createElement('div');updBox.id='upd';document.body.appendChild(updBox);
+function pwaHide(forever){if(forever)lsSet('mcl-install','hide');try{sessionStorage.setItem('mcl-inst-shown','1')}catch(e){}pwaBox.classList.remove('on')}
+function pwaMaybe(){if(isStandalone()||lsGet('mcl-install')==='hide'||pwaBox.classList.contains('on'))return;try{if(sessionStorage.getItem('mcl-inst-shown'))return}catch(e){}
+ if(!(S.user||S.bible))return;
+ pwaBox.innerHTML=`<div class="pin"><div style="display:flex;gap:12px;align-items:center"><img src="icon-192.png" alt="" style="width:48px;height:48px;border-radius:12px"><div><b>Installer Marcher comme Lui</b><br><span class="sm mut">Une icône sur votre écran d'accueil, un accès en un toucher et la Bible même sans connexion.</span></div></div>
+ <div id="pwaguide"></div>
+ <button class="pri" id="pwainst" style="width:100%">Installer sur mon appareil</button>
+ <button id="pwadone" style="width:100%">Déjà installé</button>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><label class="chip" style="border:0;padding:0;background:transparent"><input type="checkbox" id="pwanever">Ne plus afficher ce message</label><button class="link" id="pwalater">Plus tard</button></div></div>`;
+ pwaBox.classList.add('on')}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+window.addEventListener('appinstalled',()=>{pwaHide(true)});
+pwaBox.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='pwadone'){pwaHide(true);return}
+ if(t.id==='pwalater'){pwaHide(document.getElementById('pwanever').checked);return}
+ if(t.id==='pwainst'){const g=document.getElementById('pwaguide');
+  if(deferredPrompt){deferredPrompt.prompt();const c=await deferredPrompt.userChoice.catch(()=>({}));deferredPrompt=null;if(c&&c.outcome==='accepted')pwaHide(true);else g.innerHTML='<p class="sm mut">Installation annulée. Vous pourrez réessayer plus tard.</p>';return}
+  g.innerHTML=isIOS()?`<ol class="sm" style="margin:6px 0;padding-left:20px;line-height:1.8"><li>Ouvrez ce site dans <b>Safari</b>.</li><li>Touchez le bouton <b>Partager</b> (carré avec une flèche vers le haut).</li><li>Choisissez <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li></ol>`
+  :`<p class="sm" style="margin:6px 0">Ouvrez le menu de votre navigateur (les trois points <b>⋮</b>), puis choisissez <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b>.</p>`;
+  t.textContent='C\u2019est fait';t.id='pwadone'}});
+function showUpdate(){updBox.innerHTML=`<div class="pin" style="flex-direction:row;align-items:center"><span class="sm" style="flex:1"><b>Nouvelle version disponible.</b> Actualisez pour en profiter.</span><button class="pri" id="updgo">Actualiser</button></div>`;updBox.classList.add('on')}
+updBox.addEventListener('click',e=>{if(e.target.id==='updgo'&&newSW){newSW.postMessage('skipWaiting')}});
+if('serviceWorker' in navigator){let reloading=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
+ navigator.serviceWorker.register('sw.js').then(reg=>{
+  if(reg.waiting&&navigator.serviceWorker.controller){newSW=reg.waiting;showUpdate()}
+  reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){newSW=w;showUpdate()}})});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
+ }).catch(e=>console.warn('SW',e))}
+async function downloadBible(){const el=document.getElementById('boffmsg');for(let b=1;b<=66;b++){await getBook(b);if(el)el.textContent=`Téléchargement… ${Math.round(b/66*100)} %`}lsSet('mcl-bible-off','1');render()}
+document.addEventListener('click',e=>{if(e.target.id==='boff'){e.target.disabled=true;downloadBible().catch(()=>{const el=document.getElementById('boffmsg');if(el)el.textContent='Le téléchargement a été interrompu. Vérifiez votre connexion et réessayez.';e.target.disabled=false})}});
+
 /* démarrage */
 await loadConf();
 onAuthStateChanged(auth,async u=>{S.err='';S.flash='';S.open=null;S.mine=null;D=[];
