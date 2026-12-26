@@ -11,7 +11,7 @@ service cloud.firestore {
 
     match /profiles/{uid} {
       allow read: if signed();
-      allow write: if signed() && request.auth.uid == uid;
+      allow write: if signed() && (request.auth.uid == uid || isAdmin());
     }
     match /posts/{pid} {
       allow read: if signed();
