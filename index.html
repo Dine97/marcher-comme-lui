@@ -104,7 +104,15 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th,table.t td
  .stack-t thead{display:none}.stack-t tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack-t td{border:0;padding:2px 0}}
 @media print{.top .who,.noprint{display:none}body{background:#fff}}
 </style>
-<style>.hab{break-inside:avoid}.load{padding:60px 0;text-align:center;color:var(--mut)}.pdfmode .noprint{display:none!important}</style>
+<style>.hab{break-inside:avoid}
+.bkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}.bkb{text-align:left;font-size:15px;padding:8px 10px}
+.chg{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}.chg button{padding:8px 0}
+.rhead{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rhead .bt{font-weight:600}
+.reader{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.65}.vs{margin:0 0 6px;padding:2px 6px;border-radius:4px;cursor:pointer}.vs sup{font:600 11px Jost,sans-serif;color:var(--goldt);margin-right:4px}
+.vs.hl{background:var(--gold2)}.vs.sel{background:var(--bx2);outline:1px solid var(--bx)}.vs.fav sup::after{content:" ★";color:var(--gold)}
+.abar{position:sticky;bottom:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--gold);padding:8px 10px;box-shadow:0 4px 18px rgba(0,0,0,.15)}.abar b{margin-right:auto}
+.rlink{border:0;background:none;padding:0;min-height:0;color:var(--goldt);font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
+.load{padding:60px 0;text-align:center;color:var(--mut)}.pdfmode .noprint{display:none!important}</style>
 </head>
 <body>
 <header class="top"><div class="in">
@@ -116,12 +124,13 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th,table.t td
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script type="module">
-import {initializeApp,deleteApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,query,where} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {initializeApp,deleteApp} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,query,where} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js';
 const FB={apiKey:"AIzaSyCbmHnojgqC_D0XiHQ5ljY3ZSR5xzbKIi0",authDomain:"marcher-comme-lui.firebaseapp.com",projectId:"marcher-comme-lui",storageBucket:"marcher-comme-lui.firebasestorage.app",messagingSenderId:"580473077805",appId:"1:580473077805:web:c731bd471638f1df3f78a4"};
 const EMAILJS={serviceId:'',templateId:'',publicKey:''};
 const fb=initializeApp(FB),auth=getAuth(fb),db=getFirestore(fb);auth.languageCode='fr';
+import('https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js').then(m=>{window.__ai={ai:m.getAI(fb,{backend:new m.GoogleAIBackend()}),getGenerativeModel:m.getGenerativeModel}}).catch(e=>console.warn('IA indisponible',e));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const f1=n=>(Math.round(n*10)/10).toFixed(1).replace('.',',');
 const today=()=>new Date().toLocaleDateString('fr-FR');
@@ -267,7 +276,7 @@ function report(rec,mode){const g=anaGlobal(rec),a=rec.acc,acc=rec.accId!=null?A
  <div class="rule"></div><h3>Analyse détaillée de chaque habitude</h3>
  ${H.map((h,i)=>{const r=anaHab(h,rec,i);return `<div class="hab"><h3>${esc(titleP(h,rec.p))}<span>${f1(r.m)} / 5 · ${niveau(r.m)}</span></h3><div class="bar" style="margin:8px 0"><i style="width:${r.m/5*100}%"></i></div><p class="sm" style="margin:0">${esc(r.t)}</p></div>`}).join('')}
  <div class="rule"></div><h3>Mon plan pour 2027</h3>
- ${rec.prios.map(k=>{const h=H.find(x=>x.k===k),pl=rec.plans[k]||{};return `<div class="hab"><h3>${esc(titleP(h,rec.p))}</h3><p class="sm" style="margin:4px 0"><b>Action :</b> ${esc(pl.a||'à préciser')}</p>${pl.j?`<p class="sm" style="margin:4px 0"><b>Objectif pour ${CONF.etape} :</b> ${esc(pl.j)}</p>`:''}${pl.v?`<p class="sm" style="margin:4px 0"><b>Verset d'appui :</b> ${esc(pl.v)}</p>`:''}${pl.o?`<p class="sm" style="margin:4px 0"><b>Obstacle à surveiller :</b> ${esc(pl.o)}</p>`:''}</div>`}).join('')}
+ ${rec.prios.map(k=>{const h=H.find(x=>x.k===k),pl=rec.plans[k]||{};return `<div class="hab"><h3>${esc(titleP(h,rec.p))}</h3><p class="sm" style="margin:4px 0"><b>Action :</b> ${esc(pl.a||'à préciser')}</p>${pl.j?`<p class="sm" style="margin:4px 0"><b>Objectif pour ${CONF.etape} :</b> ${esc(pl.j)}</p>`:''}${pl.v?`<p class="sm" style="margin:4px 0"><b>Verset d'appui :</b> ${linkRefs(pl.v)}</p>`:''}${pl.o?`<p class="sm" style="margin:4px 0"><b>Obstacle à surveiller :</b> ${esc(pl.o)}</p>`:''}</div>`}).join('')}
  <div class="rule"></div><h3>Mon accompagnement</h3><p class="sm">${a.t.map(esc).join(' · ')}<br>${esc(a.freq)} · ${esc(fmtTxt(a))}${a.dispo&&a.dispo.length?' · disponible : '+esc(a.dispo.join(', ').toLowerCase()):''}<br>Accompagnateur : ${acc?esc(accName(acc)):'en cours d\u2019attribution'}</p>
  ${rec.talk.length?`<p class="sm">Sujets que vous souhaitez aborder : ${rec.talk.map(k=>H.find(x=>x.k===k).s).join(', ')}.</p>`:''}
  ${mode==='disc'?`<div class="rule"></div><p class="verse">Seigneur Jésus, je te remets cette année. Apprends-moi à demeurer en toi et à marcher comme tu as marché. Amen.</p>`:''}</div>`}
@@ -296,7 +305,8 @@ function loginScr(){app.style.padding='0';app.style.maxWidth='none';let f='';
  <div><label for="lp">Mot de passe</label><div style="display:flex;gap:6px"><input type="${S.show?'text':'password'}" id="lp" autocomplete="current-password" value="${esc(S.lf.pw)}"><button id="eye" style="flex:none">${S.show?'Masquer':'Afficher'}</button></div></div>
  ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}
  <button class="pri" id="login" style="width:100%">Se connecter</button>
- <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><button class="link" data-scr="forgot">Mot de passe oublié ?</button><button class="link" data-scr="signup">Créer mon compte</button></div></div>`;
+ <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><button class="link" data-scr="forgot">Mot de passe oublié ?</button><button class="link" data-scr="signup">Créer mon compte</button></div>
+ <div class="rule"></div><button class="gold" id="openbible" style="width:100%">Lire la Bible, sans compte</button><p class="xs mut" style="margin:0;text-align:center">Lecture libre et recherche de passages, ouvertes à tous.</p></div>`;
  if(S.scr==='signup'){const v=S.sf;f=`<div class="stack"><h2>Créer mon compte</h2><p class="mut sm" style="margin-top:6px">Quelques informations pour ouvrir votre espace personnel.</p>
  <div><label for="sn">Nom et prénom</label><input type="text" id="sn" autocomplete="name" value="${esc(v.nom||'')}"></div>
  <div><label for="se">Adresse e-mail</label><input type="email" id="se" autocomplete="email" value="${esc(v.email||'')}"></div>
@@ -329,7 +339,7 @@ function disc(){const dr=S.dr,st=dr.step,rec=curRec();
  ${grp('Servez-vous dans un ministère ou un département de l\u2019église ?','min',['Oui','Non'],dr.p.min)}
  ${grp('Depuis combien de temps êtes-vous converti(e) ?','anc',['Moins d\u2019un an','1 à 5 ans','Plus de 5 ans'],dr.p.anc)}</div>`}
  else if(st>=2&&st<=7){const hb=H[st-2];h=`<div class="card"><p class="mut sm">Étape 2 · Habitude ${st-1} sur 6</p><h2>${esc(titleP(hb,dr.p))}</h2>
- <p class="sm" style="margin:10px 0">${esc(hb.def)}</p><p class="refs"><b>Le modèle de Jésus</b> · ${esc(hb.refs)}</p>
+ <p class="sm" style="margin:10px 0">${esc(hb.def)}</p><p class="refs"><b>Le modèle de Jésus</b> · ${linkRefs(hb.refs)}</p>
  <p class="sm" style="margin:14px 0 8px">Pour chaque affirmation, donnez une note de 1 à 5 selon qu'elle décrit votre vie aujourd'hui. Soyez honnête : il n'y a pas de bonne ou de mauvaise réponse.</p>
  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--gold2);color:var(--goldt);padding:8px 12px;font-size:14px;margin-bottom:4px"><span><b>1</b> = note faible <span class="xs">(pas du tout vrai pour moi)</span></span><span><b>5</b> = note forte <span class="xs">(tout à fait vrai pour moi)</span></span></div>
  ${visP(hb,dr.p).map(it=>`<div class="q"><p>${esc(it.q)}</p><div class="scale" role="group" aria-label="${esc(it.q)}">${SC.map((l,n)=>`<button data-a="${hb.k+it.j}" data-n="${n+1}" aria-pressed="${dr.a[hb.k+it.j]===n+1}">${n+1}<small>${l}</small></button>`).join('')}</div></div>`).join('')}
@@ -398,6 +408,7 @@ function discHome(rec){const acc=rec.accId?ACC.find(a=>a.id===rec.accId):null,v=
  <button class="tile" data-dv="mesprieres"><span class="mut xs">${rec.prayers.length} demande${rec.prayers.length>1?'s':''}</span><b>Mes demandes de prière</b><span class="sm">Suivre les réponses et partager un témoignage.</span></button>
  <div class="tile"><span class="mut xs">Mon accompagnateur</span><b>${acc?esc(accName(acc)):'En cours d\u2019attribution'}</b><span class="sm">${acc?'Il ou elle vous contactera sur WhatsApp pour vos entretiens.':'Vous serez informé(e) dès son attribution.'}</span></div>
  <button class="tile" data-redo="1"><span class="mut xs">Point d'étape conseillé : ${esc(CONF.etape)}</span><b>Refaire mon bilan</b><span class="sm">À tout moment, quand vous en ressentez le besoin. Vous verrez votre évolution.</span></button>
+ <button class="tile" id="openbible"><span class="mut xs">Louis Segond 1910</span><b>La Bible</b><span class="sm">Lire, rechercher un passage, retrouver mes favoris.</span></button>
  <button class="tile" data-dv="hist"><span class="mut xs">${(rec.nb||1)} bilan${(rec.nb||1)>1?'s':''}</span><b>Mon historique</b><span class="sm">Retrouver mes bilans précédents.</span></button></div></div>`}
 /* accompagnateur */
 function badges(d){let b='';if(d.alert)b+='<span class="pill p-bad">Se sent submergé(e)</span> ';const pw=(d.prayers||[]).filter(p=>p.st==='En attente');if(pw.length)b+=`<span class="pill ${pw.some(p=>p.u===2)?'p-bad':'p-gold'}">Prière${pw.some(p=>p.u===2)?' urgente':''}</span> `;if((d.talk||[]).length)b+='<span class="pill p-blue">Souhaite parler</span> ';return b}
@@ -450,11 +461,99 @@ function adminView(){const amAcc=ACC.some(a=>a.id===S.user.uid);const tabs=[['da
  <div style="display:flex;gap:6px"><input type="text" id="nt" placeholder="Évangéliste"><button id="addt" style="flex:none">Ajouter</button></div></div></div>`}
  app.innerHTML=`<div class="stack"><div><p class="mut sm" style="margin:0">Administration</p><h2>Campagne <em class="or">Bilan 2027</em></h2></div>${h}</div>`}
 function render(){app.style.padding='';app.style.maxWidth='';const w=document.getElementById('who');
+ if(S.bible)return bibleView();
  if(!S.ready){app.innerHTML='<p class="load">Chargement…</p>';return}
- if(!S.user){w.innerHTML='';return loginScr()}
- w.innerHTML=`${esc(S.user.nom||S.user.email)}<br><button id="logout">Se déconnecter</button>`;
+ if(!S.user){w.innerHTML='<button id="openbible">La Bible</button>';return loginScr()}
+ w.innerHTML=`${esc(S.user.nom||S.user.email)}<br><button id="openbible">La Bible</button> <button id="logout">Se déconnecter</button>`;
  if(S.user.role==='disc')disc();else if(S.user.role==='acc')accView();else if(S.user.role==='admin')adminView();
  else app.innerHTML=`<div class="col card stack"><h2>Compte inactif</h2><p>Ce compte n'a pas (ou plus) accès à l'application. Contactez le responsable de l'église.</p></div>`}
+/* ===== Bible ===== */
+const BIDX=[];const BK={};let THEMES=null;
+const B={tab:'lire',mode:'books',b:null,c:1,sel:null,hl:null,q:'',qd:'',sm:'mots',res:null,busy:false,msg:'',prog:'',back:null,fs:18};
+try{const p=JSON.parse(localStorage.getItem('mcl-bpos')||'null');if(p){B.b=p.b;B.c=p.c}B.fs=+localStorage.getItem('mcl-bfs')||18}catch(e){}
+const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const ABR={gn:1,gen:1,ex:2,exo:2,lv:3,lev:3,nb:4,nom:4,dt:5,deut:5,jos:6,jg:7,juges:7,rt:8,'1s':9,'1sam':9,'2s':10,'2sam':10,'1r':11,'2r':12,'1ch':13,'1chr':13,'2ch':14,'2chr':14,esd:15,ne:16,neh:16,est:17,jb:18,ps:19,psaume:19,psaumes:19,pr:20,prov:20,ec:21,eccl:21,ct:22,cantique:22,es:23,esaie:23,is:23,jr:24,jer:24,lm:25,lam:25,ez:26,dn:27,dan:27,os:28,jl:29,am:30,ab:31,abd:31,jon:32,mi:33,mic:33,na:34,ha:35,hab:35,so:36,soph:36,ag:37,za:38,zach:38,ml:39,mal:39,mt:40,mat:40,matt:40,mc:41,mar:41,lc:42,jn:43,ac:44,act:44,rm:45,rom:45,'1co':46,'1cor':46,'2co':47,'2cor':47,ga:48,gal:48,ep:49,eph:49,ph:50,phil:50,col:51,'1th':52,'1thes':52,'2th':53,'2thes':53,'1tm':54,'1tim':54,'2tm':55,'2tim':55,tt:56,tit:56,phm:57,philem:57,he:58,heb:58,jc:59,jac:59,'1p':60,'1pi':60,'2p':61,'2pi':61,'1jn':62,'2jn':63,'3jn':64,jd:65,ap:66,apoc:66};
+const bookOf=s=>{const k=nrm(s).replace(/[\s.]/g,'');if(!k)return 0;const i=BIDX.findIndex(x=>nrm(x[0]).replace(/\s/g,'')===k);return i>=0?i+1:(ABR[k]||0)};
+function parseRef(s){const m=String(s||'').trim().match(/^((?:[123]\s*)?[A-Za-zÀ-ÿ.]+(?:\s+des\s+cantiques)?)\s*(\d+)(?::(\d+)(?:\s*[-–]\s*(?:(\d+):)?(\d+))?)?/);if(!m)return null;const b=bookOf(m[1]);if(!b)return null;
+ const c=+m[2],v=m[3]?+m[3]:null,c2=m[4]?+m[4]:c,v2=m[5]?+m[5]:v;return{b,c,v,c2,v2}}
+const refTxt=r=>`${BIDX[r.b-1][0]} ${r.c}${r.v?':'+r.v+(r.v2&&(r.v2!==r.v||r.c2!==r.c)?'-'+(r.c2!==r.c?r.c2+':':'')+r.v2:''):''}`;
+async function loadIdx(){if(BIDX.length)return;const r=await fetch('bible/index.json');BIDX.push(...await r.json())}
+async function getBook(b){if(BK[b])return BK[b];const r=await fetch(`bible/${String(b).padStart(2,'0')}.json`);if(!r.ok)throw new Error('book');return BK[b]=await r.json()}
+function linkRefs(t){let last=0;return String(t||'').replace(/(?:((?:[123]\s)?[A-Za-zÀ-ÿ]+(?:\sdes\scantiques)?)\s)?(\d+):(\d+)(?:-(\d+))?/g,(all,bk,c,v,v2)=>{let b=0,pre='';
+ if(bk){b=BIDX.length?bookOf(bk):0;if(!b){pre=bk+' ';b=last}}else b=last;if(!b)return esc(all);last=b;const lbl=bk&&!pre?all:all.slice(pre.length);
+ return `${esc(pre)}<button class="rlink" data-ref="${b}|${c}|${v}|${v2||v}">${esc(lbl)}</button>`})}
+const favs=()=>(S.user&&Array.isArray(S.user.favs))?S.user.favs:[];
+function openRef(r){B.b=r.b;B.c=r.c;B.hl=r.v?[r.c,r.v,r.c2||r.c,r.v2||r.v]:null;B.sel=null;B.mode='read';B.tab='lire';if(!S.bible){B.back=true}S.bible=true;
+ try{localStorage.setItem('mcl-bpos',JSON.stringify({b:B.b,c:B.c}))}catch(e){}bRender(true)}
+async function bRender(scroll){await loadIdx().then(()=>{if(S.ready&&!S.busy&&!document.activeElement?.matches('input,textarea'))render()}).catch(()=>{});if(B.mode==='read'&&B.b){try{await getBook(B.b)}catch(e){B.msg='Ce livre n\u2019a pas pu être chargé. Vérifiez votre connexion.'}}render();
+ if(scroll){const el=document.querySelector('.vs.hl')||document.querySelector('.vs.sel');if(el)el.scrollIntoView({block:'center'});else window.scrollTo(0,0)}}
+function bibleView(){const w=document.getElementById('who');if(!S.user)w.innerHTML=`<button id="tologin">Se connecter</button>`;else w.innerHTML=`${esc(S.user.nom||S.user.email)}<br><button id="logout">Se déconnecter</button>`;
+ app.style.padding='';app.style.maxWidth='';
+ const tabs=[['lire','Lire'],['cherche','Rechercher'],['fav','Mes favoris']];
+ let h=`<div class="col stack"><div class="row" style="border:0;padding:0"><button id="bback">← ${S.user?'Mon espace':'Accueil'}</button><span class="xs mut">Louis Segond 1910</span></div>
+ <h2>La <em class="or">Bible</em></h2><div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-btab="${k}" aria-selected="${B.tab===k}">${l}</button>`).join('')}</div>${B.msg?`<p class="err">${esc(B.msg)}</p>`:''}`;
+ if(B.tab==='lire'){
+  if(B.mode==='books'||!B.b){const grid=t=>BIDX.map((x,i)=>x[2]===t?`<button class="bkb" data-bk="${i+1}">${esc(x[0])}</button>`:'').join('');
+   h+=`${B.b?`<button class="gold" data-bk="${B.b}" data-goc="${B.c}">Reprendre : ${esc(BIDX[B.b-1]?BIDX[B.b-1][0]:'')} ${B.c}</button>`:''}<h3>Ancien Testament</h3><div class="bkg">${grid('OT')}</div><h3>Nouveau Testament</h3><div class="bkg">${grid('NT')}</div>`}
+  else if(B.mode==='chapters'){const n=BIDX[B.b-1][1];h+=`<div class="row" style="border:0;padding:0"><h3>${esc(BIDX[B.b-1][0])}</h3><button data-bmode="books">Tous les livres</button></div><div class="chg">${Array.from({length:n},(_,i)=>`<button data-ch="${i+1}">${i+1}</button>`).join('')}</div>`}
+  else{const bk=BK[B.b],ch=bk?bk[B.c-1]:null,inHl=(c,v)=>{if(!B.hl)return false;const[a,b,c2,d]=B.hl;const x=c*1000+v;return x>=a*1000+b&&x<=c2*1000+d};
+   h+=`<div class="rhead"><button data-bmode="books" class="bt">${esc(BIDX[B.b-1][0])}</button><button data-bmode="chapters" class="bt">Chapitre ${B.c}</button><span style="flex:1"></span><button id="fsm" aria-label="Réduire le texte">A−</button><button id="fsp" aria-label="Agrandir le texte">A+</button></div>
+   <div class="card reader" style="font-size:${B.fs}px">${ch?ch.map((t,i)=>{const id=`${B.b}|${B.c}|${i+1}`;return `<p class="vs${B.sel===i+1?' sel':''}${inHl(B.c,i+1)?' hl':''}${favs().includes(id)?' fav':''}" data-v="${i+1}"><sup>${i+1}</sup>${esc(t)}</p>`}).join(''):'<p class="load">Chargement…</p>'}</div>
+   ${B.sel?`<div class="abar"><b>${esc(BIDX[B.b-1][0])} ${B.c}:${B.sel}</b><button id="vcopy">Copier</button><button id="vfav">${favs().includes(`${B.b}|${B.c}|${B.sel}`)?'Retirer des favoris':'Ajouter aux favoris'}</button>${navigator.share?'<button id="vshare">Partager</button>':''}<button id="vclose" aria-label="Fermer">×</button></div><p class="xs mut" id="vmsg"></p>`:''}
+   <div class="nav"><button id="cprev" ${B.b===1&&B.c===1?'disabled':''}>← Précédent</button><button id="cnext" ${B.b===66&&B.c===BIDX[65][1]?'disabled':''}>Suivant →</button></div>`}}
+ if(B.tab==='cherche'){h+=`<div class="opts"><label class="chip"><input type="radio" name="bsm" value="mots" ${B.sm==='mots'?'checked':''}>Par mots</label><label class="chip"><input type="radio" name="bsm" value="desc" ${B.sm==='desc'?'checked':''}>Par description</label></div>
+  ${B.sm==='mots'?`<div style="display:flex;gap:6px"><input type="text" id="bq" value="${esc(B.q)}" placeholder="brebis perdue"><button class="pri" id="bgo" style="flex:none">Chercher</button></div><p class="xs mut" style="margin:0">Trouve les versets qui contiennent tous les mots saisis, accents ou non.</p>`
+  :`<div><label for="bqd">Décrivez le passage avec vos mots</label><textarea id="bqd" placeholder="L'homme qu'on a descendu par le toit pour que Jésus le guérisse">${esc(B.qd)}</textarea></div><button class="pri" id="bgo" style="width:100%">Trouver le passage</button><p class="xs mut" style="margin:0">L'intelligence artificielle propose des références ; le texte affiché est toujours celui de la Bible Louis Segond 1910.</p>`}
+  ${B.busy?`<p class="load" style="padding:20px 0">${esc(B.prog||'Recherche…')}</p>`:''}${B.res?B.res:''}`}
+ if(B.tab==='fav'){if(!S.user)h+=`<div class="card stack"><p>Créez un compte gratuit ou connectez-vous pour enregistrer vos versets favoris et les retrouver sur tous vos appareils.</p><div class="opts"><button class="pri" id="tologin">Se connecter</button><button id="tosignup">Créer mon compte</button></div></div>`;
+  else h+=B.res2||(favs().length?'<p class="load">Chargement…</p>':'<p class="mut">Aucun favori pour l\u2019instant. En lisant, touchez un verset puis « Ajouter aux favoris ».</p>')}
+ app.innerHTML=h+'</div>'}
+async function wordSearch(){const q=nrm(B.q).split(/[^a-z0-9]+/).filter(w=>w.length>1);if(!q.length){B.msg='Saisissez au moins un mot.';render();return}
+ B.busy=true;B.res=null;B.msg='';render();const out=[];
+ for(let b=1;b<=66;b++){B.prog=`Recherche dans toute la Bible… ${Math.round(b/66*100)} %`;if(b%6===0)render();const bk=await getBook(b);bk.forEach((ch,ci)=>ch.forEach((t,vi)=>{if(out.length<300){const n=nrm(t);if(q.every(w=>n.includes(w)))out.push({b,c:ci+1,v:vi+1,t})}}))}
+ B.busy=false;B.res=`<p class="sm"><b>${out.length>=300?'300+':out.length}</b> verset${out.length>1?'s':''} trouvé${out.length>1?'s':''}${out.length>=300?' (les 300 premiers sont affichés)':''}.</p>`+out.map(r=>`<div class="hab"><button class="rlink" data-ref="${r.b}|${r.c}|${r.v}|${r.v}">${esc(BIDX[r.b-1][0])} ${r.c}:${r.v}</button><p class="sm" style="margin:4px 0 0;font-family:'Cormorant Garamond',serif;font-size:17px">${esc(r.t)}</p></div>`).join('');render()}
+async function themeMatch(q){if(!THEMES){try{THEMES=await (await fetch('bible/themes.json')).json()}catch(e){THEMES=[]}}const ws=nrm(q).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!['les','des','une','qui','que','pour','dans','avec','son','sur','est','par','pas','aux','celui','elle','ils','lui','etait','quand','comme','homme','jesus','dieu','passage','histoire','bible','parle','ou','qu'].includes(w));
+ return THEMES.map(([r,t,k])=>{const hay=nrm(t+' '+k);let s=0;ws.forEach(w=>{if(hay.includes(w))s+=w.length>4?2:1});return{r,t,s}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).filter((x,i,arr)=>x.s>=Math.max(2,arr[0].s*0.5)).slice(0,5)}
+const MODELS=['gemini-3.5-flash-lite','gemini-3.6-flash','gemini-3.1-flash-lite','gemini-2.5-flash-lite'];
+async function aiSearch(q){if(!window.__ai)return null;const prompt=`Tu es un assistant biblique protestant. Trouve de 1 à 5 passages de la Bible (66 livres, versification Louis Segond) qui correspondent le mieux à cette description faite par un lecteur : « ${q.replace(/[«»"]/g,' ').slice(0,400)} ».
+Réponds UNIQUEMENT par un tableau JSON, du plus probable au moins probable, de la forme [{"ref":"Marc 2:1-12","titre":"Le paralytique descendu par le toit"}].
+Utilise exactement ces noms de livres : ${BIDX.map(x=>x[0]).join(', ')}. N'invente rien : si tu ne trouves pas, réponds [].`;
+ for(const m of MODELS){try{const model=window.__ai.getGenerativeModel(window.__ai.ai,{model:m,generationConfig:{responseMimeType:'application/json',temperature:0.2}});const r=await model.generateContent(prompt);const t=r.response.text();const j=JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1));if(Array.isArray(j))return j}catch(e){console.warn('IA',m,e&&e.message)}}return null}
+async function descSearch(){const q=B.qd.trim();if(q.length<5){B.msg='Décrivez le passage en quelques mots.';render();return}B.busy=true;B.res=null;B.msg='';B.prog='Recherche du passage…';render();
+ const ai=await aiSearch(q),th=await themeMatch(q),seen=new Set(),rows=[];
+ const add=async(refStr,titre,src)=>{const r=parseRef(refStr);if(!r)return;try{const bk=await getBook(r.b);if(!bk[r.c-1]||(r.v&&!bk[r.c-1][r.v-1]))return;const key=refTxt(r);if(seen.has(key))return;seen.add(key);rows.push({r,titre,src,t:r.v?bk[r.c-1][r.v-1]:bk[r.c-1][0]})}catch(e){}};
+ if(ai)for(const x of ai.slice(0,5))await add(x.ref,x.titre,'ia');
+ for(const x of th)await add(x.r,x.t,'idx');
+ B.busy=false;
+ B.res=(ai===null?`<p class="note">La recherche intelligente n'est pas disponible pour le moment. Voici les passages connus les plus proches de votre description.</p>`:'')+
+ (rows.length?rows.map((x,i)=>`<div class="hab"><button class="rlink" data-ref="${x.r.b}|${x.r.c}|${x.r.v||1}|${x.r.v2||x.r.v||1}|${x.r.c2||x.r.c}">${esc(refTxt(x.r))}</button> ${i===0?'<span class="pill p-ok">Le plus probable</span>':''}<br><span class="sm">${esc(x.titre||'')}</span><p class="sm" style="margin:4px 0 0;font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--mut)">« ${esc(x.t)} »</p></div>`).join(''):'<p class="mut">Aucun passage trouvé. Essayez de reformuler, ou utilisez la recherche par mots.</p>');
+ render()}
+async function loadFavs(){const f=favs();if(!f.length){B.res2='';render();return}const rows=[];for(const id of f){const[b,c,v]=id.split('|').map(Number);try{const bk=await getBook(b);rows.push({b,c,v,t:bk[c-1][v-1]})}catch(e){}}
+ B.res2=rows.map(r=>`<div class="hab"><button class="rlink" data-ref="${r.b}|${r.c}|${r.v}|${r.v}">${esc(BIDX[r.b-1][0])} ${r.c}:${r.v}</button><p class="sm" style="margin:4px 0 0;font-family:'Cormorant Garamond',serif;font-size:17px">${esc(r.t)}</p></div>`).join('');render()}
+document.addEventListener('click',e=>{const t=e.target.closest('button,.vs');if(!t)return;
+ if(t.id==='openbible'){S.bible=true;B.back=true;B.tab='lire';B.mode=B.b?'read':'books';B.msg='';bRender(true);return}
+ if(t.dataset.ref){const[b,c,v,v2,c2]=t.dataset.ref.split('|').map(Number);openRef({b,c,v,c2:c2||c,v2});return}
+ if(!S.bible)return;
+ if(t.id==='bback'){S.bible=false;B.msg='';B.res2=null;render();window.scrollTo(0,0);return}
+ if(t.id==='tologin'||t.id==='tosignup'){S.bible=false;S.scr=t.id==='tosignup'?'signup':'login';render();return}
+ if(t.dataset.btab){B.tab=t.dataset.btab;B.msg='';if(B.tab==='fav'&&S.user){B.res2=null;render();loadFavs()}else bRender(false);return}
+ if(t.dataset.bk){B.b=+t.dataset.bk;B.mode=t.dataset.goc?'read':'chapters';if(t.dataset.goc)B.c=+t.dataset.goc;B.hl=null;B.sel=null;bRender(true);return}
+ if(t.dataset.ch){B.c=+t.dataset.ch;B.mode='read';B.hl=null;B.sel=null;try{localStorage.setItem('mcl-bpos',JSON.stringify({b:B.b,c:B.c}))}catch(e){}bRender(true);return}
+ if(t.dataset.bmode){B.mode=t.dataset.bmode;bRender(true);return}
+ if(t.id==='cprev'||t.id==='cnext'){if(t.id==='cnext'){if(B.c<BIDX[B.b-1][1])B.c++;else if(B.b<66){B.b++;B.c=1}}else{if(B.c>1)B.c--;else if(B.b>1){B.b--;B.c=BIDX[B.b-1][1]}}B.hl=null;B.sel=null;try{localStorage.setItem('mcl-bpos',JSON.stringify({b:B.b,c:B.c}))}catch(e){}bRender(true);return}
+ if(t.id==='fsm'||t.id==='fsp'){B.fs=Math.max(14,Math.min(28,B.fs+(t.id==='fsp'?2:-2)));try{localStorage.setItem('mcl-bfs',B.fs)}catch(e){}render();return}
+ if(t.classList.contains('vs')){const v=+t.dataset.v;B.sel=B.sel===v?null:v;render();return}
+ if(t.id==='vclose'){B.sel=null;render();return}
+ if(t.id==='vcopy'){const tx=`${BK[B.b][B.c-1][B.sel-1]} (${BIDX[B.b-1][0]} ${B.c}:${B.sel}, Louis Segond 1910)`;navigator.clipboard.writeText(tx).then(()=>{document.getElementById('vmsg').textContent='Verset copié.'}).catch(()=>{document.getElementById('vmsg').textContent='Copie impossible sur cet appareil.'});return}
+ if(t.id==='vshare'){navigator.share({text:`${BK[B.b][B.c-1][B.sel-1]} (${BIDX[B.b-1][0]} ${B.c}:${B.sel}, Louis Segond 1910)`}).catch(()=>{});return}
+ if(t.id==='vfav'){if(!S.user){document.getElementById('vmsg').innerHTML='Connectez-vous pour enregistrer vos favoris. <button class="link" id="tologin">Se connecter</button>';return}
+  const id=`${B.b}|${B.c}|${B.sel}`,f=favs().includes(id)?favs().filter(x=>x!==id):[...favs(),id];S.user.favs=f;render();updateDoc(doc(db,'users',S.user.uid),{favs:f}).catch(()=>{document.getElementById('vmsg').textContent='Le favori n\u2019a pas pu être enregistré.'});return}
+ if(t.id==='bgo'){if(B.busy)return;if(B.sm==='mots'){B.q=document.getElementById('bq').value;wordSearch().catch(()=>{B.busy=false;B.msg='La recherche a échoué. Vérifiez votre connexion.';render()})}else{B.qd=document.getElementById('bqd').value;descSearch().catch(()=>{B.busy=false;B.msg='La recherche a échoué. Vérifiez votre connexion.';render()})}return}
+});
+document.addEventListener('change',e=>{if(S.bible&&e.target.name==='bsm'){B.sm=e.target.value;B.res=null;B.msg='';render()}});
+document.addEventListener('keydown',e=>{if(S.bible&&e.key==='Enter'&&e.target.id==='bq'){e.preventDefault();document.getElementById('bgo').click()}});
+loadIdx().catch(()=>{});
+
 /* validation */
 function check(){const dr=S.dr,st=dr.step;
  if(st===1){for(const k of ['sexe','situ','enf','min','anc'])if(!dr.p[k])return'Répondez à toutes les questions du profil.'}
