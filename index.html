@@ -623,7 +623,7 @@ async function submit(){const dr=S.dr,u=S.user,sexe=dr.p.sexe==='Une femme'?'F':
  rec.scores=scoresOf(rec.ans,rec.p);
  const old=S.mine;
  if(old){const arch={...old};delete arch.id;delete arch.prayers;delete arch.cr;await setDoc(doc(db,'bilans',u.uid,'historique',String(old.ts||Date.now())),arch);
-  rec.accId=old.accId||null;rec.prayers=[...rec.prayers,...(old.prayers||[])];rec.cr=old.cr||[];rec.prev={date:old.date,scores:old.scores};rec.nb=(old.nb||1)+1;S.myHist=null}
+  rec.accId=old.accId||null;rec.prayers=[...rec.prayers,...(old.prayers||[])];rec.cr=old.cr||[];rec.prev={date:old.date,scores:old.scores};rec.nb=(old.nb||1)+1;if(old.rdv!==undefined)rec.rdv=old.rdv;if(old.asgTs)rec.asgTs=old.asgTs;S.myHist=null}
  await setDoc(doc(db,'bilans',u.uid),rec);S.redo=false;
  if(dr.pr.on==='Oui'&&PR_V.indexOf(dr.pr.v)===4){await addDoc(collection(db,'bilans',u.uid,'conf'),{...prObj(dr.pr),ts:Date.now()});S.myConf=null;if(rec.accId)notify({to:rec.accId,type:'prayer',title:'Demande de prière confidentielle',body:'Ouvrez l\u2019application pour la lire.',link:'#'})}
  if(rec.accId)notify({to:rec.accId,type:'rebilan',title:u.nom+' a refait son bilan',body:'Moyenne : '+f1(rec.scores.reduce((a,b)=>a+b,0)/6)+' sur 5',link:'#'});else notify({toRole:'admin',type:'tobilan',title:'Nouveau bilan à attribuer',body:u.nom+' a envoyé son bilan.',link:'#'});
