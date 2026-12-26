@@ -199,7 +199,7 @@ const accName=a=>a?a.titre+' '+a.pre+' '+a.nom:'';
 const visP=(h,p)=>h.items.map((it,j)=>({...it,j})).filter(it=>!it.c||(it.c==='marie'&&p.situ==='Marié(e)')||(it.c==='enfants'&&p.enf==='Oui'));
 const titleP=(h,p)=>h.t2&&p.min==='Non'?h.t2:h.t;
 const scoresOf=(ans,p)=>H.map(h=>{const v=visP(h,p).map(it=>ans[h.k+it.j]).filter(Boolean);return v.length?v.reduce((x,y)=>x+y,0)/v.length:0});
-const newDraft=()=>({step:0,p:{},a:{},alert:null,priv:{},talk:{},ex:{h:'',f:''},prios:[],plans:{},acc:{t:[],freq:'',fmt:'',fmtx:'',pref:'',deja:'',dispo:[]},accTouched:false,pr:{on:'',s:'',u:'',txt:'',w:'',v:''},eng:false});
+const newDraft=()=>({step:0,p:{},a:{},alert:null,priv:{},talk:{},ex:{h:'',f:''},prios:[],plans:{},acc:{t:[],freq:'',fmt:[],fmtx:'',pref:'',deja:'',dispo:[]},accTouched:false,pr:{on:'',s:[],u:'',txt:'',w:[],v:''},eng:false});
 let S={scr:'login',user:null,ready:false,err:'',info:'',dr:newDraft(),dv:'home',open:null,tab:'dash',editAcc:null,delAcc:null,lf:{email:'',pw:''},sf:{},show:false,flash:'',busy:false,mine:null};
 const app=document.getElementById('app');
 const setSous=()=>document.getElementById('sous').textContent=CONF.sous;setSous();
@@ -244,18 +244,31 @@ const chip=(type,name,val,checked,lab)=>`<label class="chip"><input type="${type
 function grp(label,name,opts,val){return `<fieldset style="border:0;padding:0;margin:0"><legend class="sm" style="margin-bottom:8px">${label}</legend><div class="opts">${opts.map(o=>chip('radio',name,o,val===o)).join('')}</div></fieldset>`}
 
 const curRec=()=>S.mine;
+const lab=(arr,v)=>Array.isArray(v)?v.map(i=>arr[i]).filter(Boolean).join(', '):(arr[v]||'');
+const fmtTxt=a=>(Array.isArray(a.fmt)?a.fmt:[a.fmt]).filter(Boolean).map(f=>f==='Autre'?(a.fmtx||'Autre'):f).join(', ');
+function grpM(label,name,opts,vals){vals=vals||[];return `<fieldset style="border:0;padding:0;margin:0"><legend class="sm" style="margin-bottom:8px">${label} <span class="xs mut">(plusieurs choix possibles)</span></legend><div class="opts">${opts.map(o=>chip('checkbox',name,o,vals.includes(o))).join('')}</div></fieldset>`}
+function wheel2(sc,cmp){const cx=230,cy=150,Rr=100,pt=(i,r)=>{const a=-Math.PI/2+i*Math.PI/3;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+ const poly=f=>H.map((_,i)=>pt(i,f(i)).map(n=>n.toFixed(1)).join(',')).join(' ');
+ let g='';for(const k of [1,2,3,4,5])g+=`<polygon points="${poly(()=>Rr*k/5)}" fill="none" stroke="var(--line)"/>`;
+ g+=`<polygon points="${poly(i=>Rr*cmp[i]/5)}" fill="none" stroke="var(--mut)" stroke-dasharray="5 4" stroke-width="1.6"/>`;
+ g+=`<polygon points="${poly(i=>Rr*sc[i]/5)}" fill="#5E0B15" fill-opacity=".16" stroke="#8E1B28" stroke-width="2"/>`;
+ H.forEach((h,i)=>{const[lx,ly]=pt(i,Rr+22);const an=Math.abs(lx-cx)<5?'middle':lx>cx?'start':'end';g+=`<text class="lbl" x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="${an}">${h.s} ${f1(sc[i])}</text>`});
+ return `<svg class="wheel" viewBox="0 0 460 290" role="img" aria-label="Comparaison de vos deux derniers bilans">${g}</svg>`}
+function evolution(rec){if(!rec.prev)return'';const d=H.map((h,i)=>({h,a:rec.prev.scores[i],b:rec.scores[i]}));
+ return `<div class="rule"></div><h3>Mon évolution depuis le ${esc(rec.prev.date)}</h3>${wheel2(rec.scores,rec.prev.scores)}<p class="xs mut" style="text-align:center;margin:0">En pointillés : votre bilan précédent · En couleur : votre bilan actuel</p>
+ <div class="bars" style="grid-template-columns:minmax(0,9em) 1fr 5.5em;margin-top:10px">${d.map(x=>{const df=x.b-x.a;return `<span>${x.h.s}</span><div class="bar"><i style="width:${x.b/5*100}%"></i></div><span style="white-space:nowrap">${f1(x.a)} → <b>${f1(x.b)}</b> <span style="color:${df>0.05?'var(--ok)':df<-0.05?'var(--bad)':'var(--mut)'}">${df>0.05?'+':''}${Math.abs(df)<0.05?'=':f1(df)}</span></span>`}).join('')}</div>`}
 /* rapport complet */
 function report(rec,mode){const g=anaGlobal(rec),a=rec.acc,acc=rec.accId!=null?ACC.find(x=>x.id===rec.accId):null;
  return `<div class="card fr stack" id="rapport"><div><p class="mut sm" style="margin:0">Bilan de ${esc(rec.nom)} · ${esc(rec.date)}</p><h2>Mon bilan : <em class="or">suivi de ma croissance</em></h2></div>
  ${wheel(rec.scores)}
- <div class="rule"></div><h3>Analyse de votre roue de santé</h3><p>${esc(g.synth)}</p>
+ ${evolution(rec)}<div class="rule"></div><h3>Analyse de votre roue de santé</h3><p>${esc(g.synth)}</p>
  <div class="grid2"><div><p class="sm" style="margin:0 0 6px"><span class="pill p-ok">Points forts</span></p>${g.forts.map(x=>`<p class="sm" style="margin:4px 0">${esc(x)}</p>`).join('')}</div>
  <div><p class="sm" style="margin:0 0 6px"><span class="pill p-gold">Points à fortifier</span></p>${g.faibles.map(x=>`<p class="sm" style="margin:4px 0">${esc(x)}</p>`).join('')}</div></div>
  <div class="rule"></div><h3>Analyse détaillée de chaque habitude</h3>
  ${H.map((h,i)=>{const r=anaHab(h,rec,i);return `<div class="hab"><h3>${esc(titleP(h,rec.p))}<span>${f1(r.m)} / 5 · ${niveau(r.m)}</span></h3><div class="bar" style="margin:8px 0"><i style="width:${r.m/5*100}%"></i></div><p class="sm" style="margin:0">${esc(r.t)}</p></div>`}).join('')}
  <div class="rule"></div><h3>Mon plan pour 2027</h3>
  ${rec.prios.map(k=>{const h=H.find(x=>x.k===k),pl=rec.plans[k]||{};return `<div class="hab"><h3>${esc(titleP(h,rec.p))}</h3><p class="sm" style="margin:4px 0"><b>Action :</b> ${esc(pl.a||'à préciser')}</p>${pl.j?`<p class="sm" style="margin:4px 0"><b>Objectif pour ${CONF.etape} :</b> ${esc(pl.j)}</p>`:''}${pl.v?`<p class="sm" style="margin:4px 0"><b>Verset d'appui :</b> ${esc(pl.v)}</p>`:''}${pl.o?`<p class="sm" style="margin:4px 0"><b>Obstacle à surveiller :</b> ${esc(pl.o)}</p>`:''}</div>`}).join('')}
- <div class="rule"></div><h3>Mon accompagnement</h3><p class="sm">${a.t.map(esc).join(' · ')}<br>${esc(a.freq)} · ${esc(a.fmt==='Autre'?a.fmtx||'Autre':a.fmt)}${a.dispo&&a.dispo.length?' · disponible : '+esc(a.dispo.join(', ').toLowerCase()):''}<br>Accompagnateur : ${acc?esc(accName(acc)):'en cours d\u2019attribution'}</p>
+ <div class="rule"></div><h3>Mon accompagnement</h3><p class="sm">${a.t.map(esc).join(' · ')}<br>${esc(a.freq)} · ${esc(fmtTxt(a))}${a.dispo&&a.dispo.length?' · disponible : '+esc(a.dispo.join(', ').toLowerCase()):''}<br>Accompagnateur : ${acc?esc(accName(acc)):'en cours d\u2019attribution'}</p>
  ${rec.talk.length?`<p class="sm">Sujets que vous souhaitez aborder : ${rec.talk.map(k=>H.find(x=>x.k===k).s).join(', ')}.</p>`:''}
  ${mode==='disc'?`<div class="rule"></div><p class="verse">Seigneur Jésus, je te remets cette année. Apprends-moi à demeurer en toi et à marcher comme tu as marché. Amen.</p>`:''}</div>`}
 
@@ -273,7 +286,7 @@ async function loadData(){const u=S.user;await loadAcc();
  else if(u.role==='acc'){const s=await getDocs(query(collection(db,'bilans'),where('accId','==',u.uid)));D=s.docs.map(d=>({id:d.id,...d.data()}))}
  else if(u.role==='admin'){const s=await getDocs(collection(db,'bilans'));D=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0))}}
 const dKey=()=>'mcl-draft-'+S.user.uid;
-function saveDraft(){if(!S.user||S.user.role!=='disc'||S.mine)return;try{localStorage.setItem(dKey(),JSON.stringify(S.dr))}catch(e){}}
+function saveDraft(){if(!S.user||S.user.role!=='disc'||(S.mine&&!S.redo))return;try{localStorage.setItem(dKey(),JSON.stringify(S.dr))}catch(e){}}
 function loadDraft(){try{const v=localStorage.getItem(dKey());if(v)return{...newDraft(),...JSON.parse(v)}}catch(e){}return newDraft()}
 async function guard(fn){if(S.busy)return;S.busy=true;try{await fn()}catch(e){console.error(e);S.err=ERR(e);render()}finally{S.busy=false}}
 /* connexion */
@@ -298,7 +311,7 @@ function loginScr(){app.style.padding='0';app.style.maxWidth='none';let f='';
 /* parcours disciple */
 const TOT=12;
 function disc(){const dr=S.dr,st=dr.step,rec=curRec();
- if(rec)return discHome(rec);
+ if(rec&&!S.redo)return discHome(rec);
  let h='',nav=true,back=st>0;
  const pv={p:dr.p,ans:dr.a,alert:dr.alert==='Souvent'||dr.alert==='Presque tout le temps',sexe:dr.p.sexe==='Une femme'?'F':'H',prios:dr.prios};pv.scores=scoresOf(dr.a,dr.p);
  if(st===0){nav=false;h=`<div class="card fr stack"><h2>Bienvenue, <em class="or">bien-aimé(e) dans le Seigneur</em></h2>
@@ -307,7 +320,8 @@ function disc(){const dr=S.dr,st=dr.step,rec=curRec();
  <p class="mut sm">${esc(CONF.sig)}</p>
  <div class="priv sm"><b>Confidentialité</b>Vos notes, vos objectifs et vos besoins seront lus uniquement par l'accompagnateur qui vous sera attribué et par le pasteur responsable. Les cadres de réflexion personnelle restent sur cet appareil et ne sont jamais envoyés.</div>
  <p class="mut xs">Durée : 20 minutes environ. Votre progression est enregistrée sur cet appareil : vous pouvez vous arrêter et reprendre plus tard.</p>
- <button class="pri" id="next" style="width:100%">Commencer mon bilan</button></div>`}
+ ${S.redo?`<p class="note">Vous refaites votre bilan : vos réponses repartent de zéro. Votre bilan précédent reste dans votre historique, et vous verrez votre évolution à la fin.</p>`:''}
+ <button class="pri" id="next" style="width:100%">${S.redo?'Refaire mon bilan':'Commencer mon bilan'}</button>${S.redo?'<button id="cancelredo" style="width:100%">Annuler et revenir à mon espace</button>':''}</div>`}
  else if(st===1){h=`<div class="card stack"><p class="mut sm">Étape 1 · Vous connaître</p><h2>Votre profil</h2>
  ${grp('Vous êtes','sexe',['Un homme','Une femme'],dr.p.sexe)}
  ${grp('Situation familiale','situ',['Célibataire','Fiancé(e)','Marié(e)','Veuf / veuve','Divorcé(e)'],dr.p.situ)}
@@ -316,7 +330,8 @@ function disc(){const dr=S.dr,st=dr.step,rec=curRec();
  ${grp('Depuis combien de temps êtes-vous converti(e) ?','anc',['Moins d\u2019un an','1 à 5 ans','Plus de 5 ans'],dr.p.anc)}</div>`}
  else if(st>=2&&st<=7){const hb=H[st-2];h=`<div class="card"><p class="mut sm">Étape 2 · Habitude ${st-1} sur 6</p><h2>${esc(titleP(hb,dr.p))}</h2>
  <p class="sm" style="margin:10px 0">${esc(hb.def)}</p><p class="refs"><b>Le modèle de Jésus</b> · ${esc(hb.refs)}</p>
- <p class="mut xs" style="margin:14px 0 4px">Pour chaque phrase, indiquez à quel point elle décrit votre vie aujourd'hui.</p>
+ <p class="sm" style="margin:14px 0 8px">Pour chaque affirmation, donnez une note de 1 à 5 selon qu'elle décrit votre vie aujourd'hui. Soyez honnête : il n'y a pas de bonne ou de mauvaise réponse.</p>
+ <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--gold2);color:var(--goldt);padding:8px 12px;font-size:14px;margin-bottom:4px"><span><b>1</b> = note faible <span class="xs">(pas du tout vrai pour moi)</span></span><span><b>5</b> = note forte <span class="xs">(tout à fait vrai pour moi)</span></span></div>
  ${visP(hb,dr.p).map(it=>`<div class="q"><p>${esc(it.q)}</p><div class="scale" role="group" aria-label="${esc(it.q)}">${SC.map((l,n)=>`<button data-a="${hb.k+it.j}" data-n="${n+1}" aria-pressed="${dr.a[hb.k+it.j]===n+1}">${n+1}<small>${l}</small></button>`).join('')}</div></div>`).join('')}
  ${hb.alert?`<div class="q"><p>${ALERT_Q}</p><div class="opts">${ALERT_O.map(o=>chip('radio','alert',o,dr.alert===o)).join('')}</div></div>`:''}
  ${hb.extra?`<div class="q"><label for="hrs">Combien d'heures travaillez-vous par semaine, en moyenne ?</label><input type="number" id="hrs" min="0" max="120" value="${esc(dr.ex.h)}" style="max-width:140px"><label for="frm" style="display:block;margin-top:10px">De quelles formations pensez-vous avoir besoin ?</label><input type="text" id="frm" value="${esc(dr.ex.f)}"></div>`:''}
@@ -338,21 +353,21 @@ function disc(){const dr=S.dr,st=dr.step,rec=curRec();
  <div><label for="j_${k}">Où je veux en être au point d'étape (${esc(CONF.etape)})</label>${sg('j',weak.map(w=>w.g))}<input type="text" id="j_${k}" data-pl="${k}" data-f="j" value="${esc(pl.j||'')}"></div>
  <div><label for="v_${k}">Un verset pour m'appuyer</label>${sg('v',hb.vs)}<input type="text" id="v_${k}" data-pl="${k}" data-f="v" value="${esc(pl.v||'')}"></div>
  <div><label for="o_${k}">Ce qui pourrait m'en empêcher</label>${sg('o',hb.obs)}<input type="text" id="o_${k}" data-pl="${k}" data-f="o" value="${esc(pl.o||'')}"></div></div>`}).join('')}</div>`}
- else if(st===10){const A=dr.acc,da=defaultAcc(pv);if(!dr.accTouched){A.t=[...da.t];A.freq=da.freq;A.fmt=da.fmt;A.pref=da.pref}
+ else if(st===10){const A=dr.acc,da=defaultAcc(pv);if(!dr.accTouched){A.t=[...da.t];A.freq=da.freq;A.fmt=[da.fmt];A.pref=da.pref}if(!Array.isArray(A.fmt))A.fmt=A.fmt?[A.fmt]:[];
  h=`<div class="card stack"><p class="mut sm">Étape 4 · Accompagnement</p><h2>L'accompagnement dont vous avez besoin</h2>
  <div class="priv"><b>Notre proposition, d'après vos résultats</b><ul class="sm" style="margin:4px 0 0;padding-left:18px">${da.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul><p class="xs mut" style="margin:8px 0 0">Les choix ci-dessous sont pré-remplis : modifiez-les librement selon vos souhaits.${dr.accTouched?' <button class="link" id="resetacc">Revenir à la proposition</button>':''}</p></div>
  <div><p class="sm" style="margin:0 0 8px">Quel type d'accompagnement ? (plusieurs choix possibles)</p><div class="opts">${ACC_T.map(t=>chip('checkbox','at',t,A.t.includes(t))).join('')}</div></div>
  ${grp('À quelle fréquence ?','freq',FREQ,A.freq)}
- ${grp('Sous quelle forme ?','fmt',FMT,A.fmt)}
- ${A.fmt==='Autre'?`<div><label for="fmtx">Précisez la forme souhaitée</label><input type="text" id="fmtx" value="${esc(A.fmtx)}"></div>`:''}
+ ${grpM('Sous quelle forme ?','fmt',FMT,A.fmt)}
+ ${A.fmt.includes('Autre')?`<div><label for="fmtx">Précisez la forme souhaitée</label><input type="text" id="fmtx" value="${esc(A.fmtx)}"></div>`:''}
  ${grp('Vous préférez être accompagné(e) par','pref',['Un homme','Une femme','Sans préférence'],A.pref)}
  <p class="mut xs" style="margin-top:-6px">L'église privilégie un accompagnement entre personnes du même sexe.</p>
  ${ACC.length?`<div><label for="deja">Êtes-vous déjà suivi(e) par l'un de nos accompagnateurs ?</label><select id="deja"><option value="">Non</option>${ACC.map(a=>`<option value="${esc(a.id)}" ${A.deja===a.id?'selected':''}>${esc(accName(a))}</option>`).join('')}</select></div>`:''}
- <div><p class="sm" style="margin:0 0 8px">Vos disponibilités</p><div class="opts">${DISPO.map(t=>chip('checkbox','dispo',t,A.dispo.includes(t))).join('')}</div></div></div>`}
+ <div><p class="sm" style="margin:0 0 8px">Vos disponibilités <span class="xs mut">(plusieurs choix possibles)</span></p><div class="opts">${DISPO.map(t=>chip('checkbox','dispo',t,A.dispo.includes(t))).join('')}</div></div></div>`}
  else if(st===11){h=prayerForm(false)}
  else if(st===12){const g=anaGlobal(pv),A=dr.acc;h=`<div class="teaser"><p style="margin:0;color:#E6CFA0;font-size:14px">Votre bilan en un coup d'œil</p>
  <p class="big" style="margin:6px 0 0">Force : ${g.top[0].h.s} · Défi : ${g.bot[0].h.s}</p>
- <ul><li>Moyenne générale : ${f1(g.mean)} sur 5, roue ${g.eq}</li><li>${dr.prios.length} priorité${dr.prios.length>1?'s':''} pour l'année : ${dr.prios.map(k=>H.find(x=>x.k===k).s).join(' et ')}</li><li>Accompagnement ${esc(A.freq.toLowerCase())}, ${esc((A.fmt==='Autre'?A.fmtx||'autre forme':A.fmt).toLowerCase())}</li>${dr.pr.on==='Oui'?'<li>Une demande de prière confiée à votre accompagnateur</li>':''}</ul>
+ <ul><li>Moyenne générale : ${f1(g.mean)} sur 5, roue ${g.eq}</li><li>${dr.prios.length} priorité${dr.prios.length>1?'s':''} pour l'année : ${dr.prios.map(k=>H.find(x=>x.k===k).s).join(' et ')}</li><li>Accompagnement ${esc(A.freq.toLowerCase())}, ${esc(fmtTxt(A).toLowerCase())}</li>${dr.pr.on==='Oui'?'<li>Une demande de prière confiée à votre accompagnateur</li>':''}</ul>
  <p style="margin:14px 0 0;color:#F3E6CC">Votre bilan détaillé vous attend : six analyses commentées, l'explication de chaque moyenne et votre plan d'action. Il sera envoyé à <b>${esc(S.user.email)}</b> et téléchargeable en PDF.</p></div>
  <div class="card stack" style="margin-top:16px"><h2>Mon engagement</h2>
  <p class="verse">Seigneur Jésus, je te remets cette année. Merci pour le chemin parcouru. Apprends-moi à demeurer en toi et à marcher comme tu as marché. Fortifie-moi dans les priorités que j'ai choisies, et rends-moi humble pour recevoir l'aide de mes frères et sœurs. Amen.</p>
@@ -364,40 +379,46 @@ function disc(){const dr=S.dr,st=dr.step,rec=curRec();
 function prayerForm(only){const P=S.dr.pr;return `<div class="card stack"><p class="mut sm">${only?'Disponible toute l\u2019année':'Étape 5 · Prière'}</p><h2>${only?'Demander la prière':'Avez-vous un besoin de prière ?'}</h2>
  <p class="verse">« Priez les uns pour les autres. »<small>Jacques 5:16, Louis Segond 1910</small></p>
  ${only?'':grp('Souhaitez-vous que l\u2019on prie pour vous ?','on',['Oui','Pas pour le moment'],P.on)}
- ${only||P.on==='Oui'?`${grp('Sujet','prs',PR_S,P.s)}
+ ${only||P.on==='Oui'?`${grpM('Sujet','prs',PR_S,P.s)}
  <div><label for="prt">Votre demande, dans vos mots</label><textarea id="prt">${esc(P.txt)}</textarea></div>
- ${grp('Urgence','pru',PR_U,P.u)}${grp('Vous souhaitez','prw',PR_W,P.w)}${grp('Qui peut connaître votre demande ?','prv',PR_V,P.v)}`:''}</div>`}
+ ${grp('Urgence','pru',PR_U,P.u)}${grpM('Vous souhaitez','prw',PR_W,P.w)}${grp('Qui peut connaître votre demande ?','prv',PR_V,P.v)}`:''}</div>`}
 
+function histList(list,who){if(!list)return'<p class="mut">Chargement…</p>';if(!list.length)return'<p class="mut">Aucun bilan précédent pour l\u2019instant.</p>';
+ return list.map((h,i)=>`<div class="row"><span><b>Bilan du ${esc(h.date)}</b> · moyenne ${f1(h.scores.reduce((a,b)=>a+b,0)/6)}</span><button data-hv="${who}|${i}">${S.hv===who+'|'+i?'Masquer':'Voir'}</button></div>${S.hv===who+'|'+i?report({...h,prayers:[],cr:[],talk:h.talk||[]},'acc'):''}`).join('')}
+async function loadHist(uid){const s=await getDocs(collection(db,'bilans',uid,'historique'));return s.docs.map(d=>d.data()).sort((a,b)=>(b.ts||0)-(a.ts||0))}
 function discHome(rec){const acc=rec.accId?ACC.find(a=>a.id===rec.accId):null,v=S.dv;
+ if(v==='hist'){app.innerHTML=`<div class="col stack"><button id="home">← Mon espace</button><div class="card stack"><h2>Mon historique</h2><p class="sm mut">Votre bilan actuel date du ${esc(rec.date)}. Voici vos bilans précédents.</p>${histList(S.myHist,'me')}</div></div>`;return}
  if(v==='rapport'){app.innerHTML=`<div class="col stack"><button id="home" class="noprint">← Mon espace</button>${S.flash?`<p class="note noprint">${esc(S.flash)}</p>`:''}<div class="opts noprint"><button class="gold" id="pdf">Télécharger en PDF</button>${EMAILJS.serviceId?'<button id="mail">Recevoir par e-mail</button>':''}</div><p class="xs mut noprint" id="pdfmsg"></p>${report(rec,'disc')}</div>`;return}
  if(v==='priere'){app.innerHTML=`<div class="col stack"><button id="home">← Mon espace</button>${prayerForm(true)}${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}<button class="pri" id="prsend" style="width:100%">Envoyer ma demande</button></div>`;return}
- if(v==='mesprieres'){app.innerHTML=`<div class="col stack"><button id="home">← Mon espace</button><div class="card stack"><h2>Mes demandes de prière</h2>${rec.prayers.length?rec.prayers.map((p,i)=>`<div class="hab"><p style="margin:0"><b>${esc(PR_S[p.s])}</b> · ${esc(p.date)} · <span class="pill ${p.st.startsWith('Exaucée')?'p-ok':p.st==='En attente'?'p-gold':'p-blue'}">${esc(p.st)}</span></p><p class="sm" style="margin:6px 0">${esc(p.txt)}</p>${p.tem?`<p class="verse" style="font-size:17px">${esc(p.tem)}</p>`:''}${p.st.startsWith('Exaucée')?'':`<details><summary class="sm" style="cursor:pointer;color:var(--goldt)">Ma prière est exaucée</summary><label for="tm${i}" class="sm">Votre témoignage (facultatif)</label><textarea id="tm${i}"></textarea><button data-exa="${i}" style="margin-top:6px">Rendre grâce</button></details>`}</div>`).join(''):'<p class="mut">Aucune demande pour l\u2019instant.</p>'}</div></div>`;return}
+ if(v==='mesprieres'){app.innerHTML=`<div class="col stack"><button id="home">← Mon espace</button><div class="card stack"><h2>Mes demandes de prière</h2>${rec.prayers.length?rec.prayers.map((p,i)=>`<div class="hab"><p style="margin:0"><b>${esc(lab(PR_S,p.s))}</b> · ${esc(p.date)} · <span class="pill ${p.st.startsWith('Exaucée')?'p-ok':p.st==='En attente'?'p-gold':'p-blue'}">${esc(p.st)}</span></p><p class="sm" style="margin:6px 0">${esc(p.txt)}</p>${p.tem?`<p class="verse" style="font-size:17px">${esc(p.tem)}</p>`:''}${p.st.startsWith('Exaucée')?'':`<details><summary class="sm" style="cursor:pointer;color:var(--goldt)">Ma prière est exaucée</summary><label for="tm${i}" class="sm">Votre témoignage (facultatif)</label><textarea id="tm${i}"></textarea><button data-exa="${i}" style="margin-top:6px">Rendre grâce</button></details>`}</div>`).join(''):'<p class="mut">Aucune demande pour l\u2019instant.</p>'}</div></div>`;return}
  app.innerHTML=`<div class="stack">${S.flash?`<p class="note">${esc(S.flash)}</p>`:''}<div><p class="mut sm" style="margin:0">Mon espace</p><h2>Que la paix soit avec vous, <em class="or">${esc((rec.nom||'').split(' ')[0])}</em></h2></div>
  <div class="home">
  <button class="tile" data-dv="rapport"><span class="mut xs">Envoyé le ${esc(rec.date)}</span><b>Mon bilan</b><span class="sm">Ma roue, l'analyse de chaque habitude et mon plan pour l'année.</span></button>
  <button class="tile" data-dv="priere"><span class="mut xs">Toute l'année</span><b>Demander la prière</b><span class="sm">Confier un sujet à mon accompagnateur ou à l'équipe d'intercession.</span></button>
  <button class="tile" data-dv="mesprieres"><span class="mut xs">${rec.prayers.length} demande${rec.prayers.length>1?'s':''}</span><b>Mes demandes de prière</b><span class="sm">Suivre les réponses et partager un témoignage.</span></button>
  <div class="tile"><span class="mut xs">Mon accompagnateur</span><b>${acc?esc(accName(acc)):'En cours d\u2019attribution'}</b><span class="sm">${acc?'Il ou elle vous contactera sur WhatsApp pour vos entretiens.':'Vous serez informé(e) dès son attribution.'}</span></div>
- <button class="tile" disabled><span class="mut xs">Ouvre le 1er juin 2027</span><b>Point d'étape</b><span class="sm">Refaire le bilan et comparer votre roue avec celle de départ.</span></button></div></div>`}
+ <button class="tile" data-redo="1"><span class="mut xs">Point d'étape conseillé : ${esc(CONF.etape)}</span><b>Refaire mon bilan</b><span class="sm">À tout moment, quand vous en ressentez le besoin. Vous verrez votre évolution.</span></button>
+ <button class="tile" data-dv="hist"><span class="mut xs">${(rec.nb||1)} bilan${(rec.nb||1)>1?'s':''}</span><b>Mon historique</b><span class="sm">Retrouver mes bilans précédents.</span></button></div></div>`}
 /* accompagnateur */
 function badges(d){let b='';if(d.alert)b+='<span class="pill p-bad">Se sent submergé(e)</span> ';const pw=(d.prayers||[]).filter(p=>p.st==='En attente');if(pw.length)b+=`<span class="pill ${pw.some(p=>p.u===2)?'p-bad':'p-gold'}">Prière${pw.some(p=>p.u===2)?' urgente':''}</span> `;if((d.talk||[]).length)b+='<span class="pill p-blue">Souhaite parler</span> ';return b}
 const prio=d=>d.alert||(d.prayers||[]).some(p=>p.u===2&&p.st==='En attente');
 function fiche(d,canLog){return `<div class="stack"><div class="row" style="border:0;padding:0"><h2>${esc(d.nom)}</h2><button id="close">Fermer</button></div><p style="margin:0">${badges(d)}</p>
- <p class="sm mut" style="margin:0">${esc(d.email)}${d.tel?' · WhatsApp : '+esc(d.tel):''}</p>
- ${d.prayers.length?`<div class="card stack"><h3>Demandes de prière</h3>${d.prayers.map((p,i)=>`<div class="hab"><p style="margin:0"><b>${esc(PR_S[p.s])} · ${esc(PR_U[p.u])}</b> · ${esc(p.date)}</p><p class="sm" style="margin:4px 0">${esc(p.txt)}</p><p class="xs mut" style="margin:0">Souhaite : ${esc(PR_W[p.w])} · Visibilité : ${esc(PR_V[p.v])}</p><p class="sm" style="margin:6px 0 0">Statut : <b>${esc(p.st)}</b> ${canLog&&p.st==='En attente'?`<button data-prayed="${i}" style="margin-left:8px">Marquer « prié »</button>`:''}</p>${p.tem?`<p class="verse" style="font-size:17px">${esc(p.tem)}</p>`:''}</div>`).join('')}</div>`:''}
+ <p class="sm mut" style="margin:0">${esc(d.email)}${d.tel?' · WhatsApp : '+esc(d.tel):''} · bilan n° ${d.nb||1} du ${esc(d.date)}</p>
+ ${d.prayers.length?`<div class="card stack"><h3>Demandes de prière</h3>${d.prayers.map((p,i)=>`<div class="hab"><p style="margin:0"><b>${esc(lab(PR_S,p.s))} · ${esc(PR_U[p.u])}</b> · ${esc(p.date)}</p><p class="sm" style="margin:4px 0">${esc(p.txt)}</p><p class="xs mut" style="margin:0">Souhaite : ${esc(lab(PR_W,p.w))} · Visibilité : ${esc(PR_V[p.v])}</p><p class="sm" style="margin:6px 0 0">Statut : <b>${esc(p.st)}</b> ${canLog&&p.st==='En attente'?`<button data-prayed="${i}" style="margin-left:8px">Marquer « prié »</button>`:''}</p>${p.tem?`<p class="verse" style="font-size:17px">${esc(p.tem)}</p>`:''}</div>`).join('')}</div>`:''}
  ${report(d,'acc')}
+ <div class="card stack"><h3>Historique des bilans</h3>${histList(d.hist,'d')}</div>
  <div class="card stack"><h3>Comptes rendus d'entretien</h3>${d.cr.length?d.cr.map(c=>`<div class="log"><b>${esc(c.d)}</b> · ${esc(c.t)}<br><span class="mut">Prochaine étape : ${esc(c.n)}</span></div>`).join(''):'<p class="sm mut">Aucun entretien enregistré pour l\u2019instant.</p>'}
  ${canLog?`<div class="grid2"><div><label for="crd">Date</label><input type="date" id="crd"></div><div><label for="crt">Thème abordé</label><input type="text" id="crt"></div></div><div><label for="crn">Prochaine étape</label><input type="text" id="crn"></div><button class="pri" id="crs">Enregistrer le compte rendu</button><p class="err" id="crerr" hidden>Indiquez la date et le thème.</p>`:''}</div></div>`}
+function accInner(){const mine=D.filter(d=>d.accId===S.user.uid).sort((a,b)=>prio(b)-prio(a)),o=S.open&&mine.find(d=>d.id===S.open);
+ return `<div class="grid2"><div class="card"><h3>Mes disciples · ${mine.length}/${CONF.cap}</h3>${mine.length?mine.map(d=>`<div class="row"><button class="link" data-open="${esc(d.id)}">${esc(d.nom)}</button><span>${badges(d)}<span class="xs mut">${esc(d.acc.freq)}</span></span></div>`).join(''):'<p class="mut sm">Aucun disciple ne vous est encore attribué.</p>'}<p style="margin-top:12px"><button id="reload">Actualiser</button></p></div>
+ ${o?fiche(o,true):'<div class="card"><p class="mut">Choisissez un disciple pour ouvrir son bilan, ses demandes de prière et noter vos entretiens.</p></div>'}</div>`}
 function accView(){const me=ACC.find(a=>a.id===S.user.uid);
- const mine=D.slice().sort((a,b)=>prio(b)-prio(a)),o=S.open&&D.find(d=>d.id===S.open);
- app.innerHTML=`<div class="stack"><div><p class="mut sm" style="margin:0">Espace accompagnateur</p><h2>${esc(me?accName(me):S.user.nom)}</h2></div>${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}
- <div class="grid2"><div class="card"><h3>Mes disciples · ${mine.length}/${CONF.cap}</h3>${mine.length?mine.map(d=>`<div class="row"><button class="link" data-open="${esc(d.id)}">${esc(d.nom)}</button><span>${badges(d)}<span class="xs mut">${esc(d.acc.freq)}</span></span></div>`).join(''):'<p class="mut sm">Aucun disciple ne vous est encore attribué.</p>'}<p style="margin-top:12px"><button id="reload">Actualiser</button></p></div>
- ${o?fiche(o,true):'<div class="card"><p class="mut">Choisissez un disciple pour ouvrir son bilan, ses demandes de prière et noter vos entretiens.</p></div>'}</div></div>`}
+ app.innerHTML=`<div class="stack"><div><p class="mut sm" style="margin:0">Espace accompagnateur</p><h2>${esc(me?accName(me):S.user.nom)}</h2></div>${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}${accInner()}</div>`}
 /* administration */
 const load=a=>D.filter(d=>d.accId===a.id).length;
 function suggest(d){if(d.acc.deja&&ACC.find(a=>a.id===d.acc.deja))return ACC.find(a=>a.id===d.acc.deja);const sx=d.acc.pref==='Un homme'?'H':d.acc.pref==='Une femme'?'F':d.sexe;
  const c=ACC.filter(a=>a.sexe===sx&&load(a)<CONF.cap).sort((a,b)=>load(a)-load(b));return c[0]||ACC.slice().sort((a,b)=>load(a)-load(b))[0]}
-function adminView(){const tabs=[['dash','Tableau de bord'],['accs','Accompagnateurs'],['conf','Paramètres']];
+function adminView(){const amAcc=ACC.some(a=>a.id===S.user.uid);const tabs=[['dash','Tableau de bord'],...(amAcc?[['mine','Mes disciples']]:[]),['accs','Accompagnateurs'],['conf','Paramètres']];
  let h=`<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('')}</div>${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}`;
  if(S.tab==='dash'){const n=D.length,todo=D.filter(d=>!d.accId),al=D.filter(prio),prs=D.reduce((s,d)=>s+d.prayers.filter(p=>p.st==='En attente').length,0),avg=H.map((_,i)=>n?D.reduce((s,d)=>s+d.scores[i],0)/n:0),o=S.open&&D.find(d=>d.id===S.open);
  h+=`<div class="stack"><div class="kpis"><div class="kpi"><span class="sm mut">Bilans reçus</span><b>${n}</b></div><div class="kpi"><span class="sm mut">À attribuer</span><b>${todo.length}</b></div><div class="kpi"><span class="sm mut">À contacter en priorité</span><b style="color:var(--bad)">${al.length}</b></div><div class="kpi"><span class="sm mut">Prières en attente</span><b>${prs}</b></div></div>
@@ -409,13 +430,14 @@ function adminView(){const tabs=[['dash','Tableau de bord'],['accs','Accompagnat
  <h3>Moyenne de l'église</h3><div class="bars">${H.map((hb,i)=>`<span>${hb.s}</span><div class="bar"><i style="width:${avg[i]/5*100}%"></i></div><span>${f1(avg[i])}</span>`).join('')}</div></div></div>
  <div class="card stack"><h3>Tous les disciples</h3><table class="t stack-t"><thead><tr><th>Disciple</th><th>Accompagnateur</th><th>Fréquence</th><th>Moyenne</th></tr></thead><tbody>${D.map(d=>`<tr><td><button class="link" data-open="${esc(d.id)}">${esc(d.nom)}</button></td><td>${d.accId?esc(accName(ACC.find(a=>a.id===d.accId))||'Accompagnateur supprimé'):'<span class="pill p-gold">À attribuer</span>'}</td><td>${esc(d.acc.freq)}</td><td>${f1(d.scores.reduce((a,b)=>a+b,0)/6)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="card"><p class="mut">Aucun bilan reçu pour l'instant. Partagez le lien de l'application aux disciples : chacun crée son compte et remplit son bilan.</p></div>`}
  <p><button id="reload">Actualiser</button></p></div>`}
- if(S.tab==='accs'){const e=S.editAcc!=null?(S.editAcc==='new'?{nom:'',pre:'',sexe:'',titre:CONF.titres[0],email:'',tel:''}:ACC.find(a=>a.id===S.editAcc)):null;
- h+=`<div class="stack">${e?`<div class="card fr stack"><h3>${S.editAcc==='new'?'Ajouter un accompagnateur':'Modifier l\u2019accompagnateur'}</h3>
+ if(S.tab==='mine')h+=accInner();
+ if(S.tab==='accs'){const e=S.editAcc!=null?(S.editAcc==='new'?{nom:'',pre:'',sexe:'',titre:CONF.titres[0],email:'',tel:''}:S.editAcc==='self'?{nom:(S.user.nom||'').split(' ').slice(1).join(' ').toUpperCase(),pre:(S.user.nom||'').split(' ')[0],sexe:'',titre:CONF.titres[0],email:S.user.email,tel:S.user.tel||''}:ACC.find(a=>a.id===S.editAcc)):null;
+ h+=`<div class="stack">${e?`<div class="card fr stack"><h3>${S.editAcc==='new'?'Ajouter un accompagnateur':S.editAcc==='self'?'Vous ajouter comme accompagnateur':'Modifier l\u2019accompagnateur'}</h3>
  <div class="grid2"><div><label for="an">Nom</label><input type="text" id="an" value="${esc(e.nom)}"></div><div><label for="ap">Prénom</label><input type="text" id="ap" value="${esc(e.pre)}"></div></div>
  <div class="grid2"><div><label for="at">Dénomination</label><select id="at">${CONF.titres.map(t=>`<option ${t===e.titre?'selected':''}>${esc(t)}</option>`).join('')}</select></div>${grp('Sexe','asx',['Homme','Femme'],e.sexe==='H'?'Homme':e.sexe==='F'?'Femme':'')}</div>
  <div class="grid2"><div><label for="ae">Adresse e-mail (identifiant de connexion)</label><input type="email" id="ae" value="${esc(e.email)}" ${S.editAcc==='new'?'':'disabled'}></div><div><label for="aw">Numéro WhatsApp</label><input type="tel" id="aw" value="${esc(e.tel)}"></div></div>
- <div class="opts"><button class="pri" id="accsave">${S.busy?'Enregistrement…':S.editAcc==='new'?'Ajouter':'Enregistrer'}</button><button id="acccancel">Annuler</button></div>
- <p class="xs mut">${S.editAcc==='new'?'Un e-mail lui sera envoyé pour qu\u2019il ou elle choisisse son mot de passe.':'L\u2019adresse e-mail sert d\u2019identifiant et ne peut pas être modifiée ici.'}</p></div>`:`<div><button class="pri" id="accnew">Ajouter un accompagnateur</button></div>`}
+ <div class="opts"><button class="pri" id="accsave">${S.busy?'Enregistrement…':S.editAcc==='new'||S.editAcc==='self'?'Ajouter':'Enregistrer'}</button><button id="acccancel">Annuler</button></div>
+ <p class="xs mut">${S.editAcc==='self'?'Vous gardez vos droits d\u2019administrateur et suivrez vos disciples dans l\u2019onglet « Mes disciples ».':S.editAcc==='new'?'Un e-mail lui sera envoyé pour qu\u2019il ou elle choisisse son mot de passe. Si cette adresse a déjà un compte (par exemple un disciple), ce compte devient accompagnateur.':'L\u2019adresse e-mail sert d\u2019identifiant et ne peut pas être modifiée ici.'}</p></div>`:`<div class="opts"><button class="pri" id="accnew">Ajouter un accompagnateur</button>${ACC.some(a=>a.id===S.user.uid)?'':'<button id="accself">M\u2019ajouter comme accompagnateur</button>'}</div>`}
  ${S.flash?`<p class="note">${esc(S.flash)}</p>`:''}
  <div class="card">${ACC.length?`<table class="t stack-t"><thead><tr><th>Accompagnateur</th><th>Sexe</th><th>E-mail</th><th>Disciples</th><th></th></tr></thead><tbody>
  ${ACC.map(a=>`<tr><td><b>${esc(accName(a))}</b></td><td>${a.sexe==='H'?'Homme':'Femme'}</td><td>${esc(a.email)}</td><td>${load(a)}/${CONF.cap}</td><td>${S.delAcc===a.id?`<span class="sm">Supprimer ? ${load(a)?`Ses ${load(a)} disciple(s) repasseront « à attribuer ».`:''}</span><br><button data-delok="${esc(a.id)}" class="pri" style="margin-top:4px">Confirmer</button> <button data-delno="1">Annuler</button>`:`<button data-edit="${esc(a.id)}">Modifier</button> <button data-del="${esc(a.id)}">Supprimer</button> <button data-inv="${esc(a.id)}">Renvoyer l'invitation</button>`}</td></tr>`).join('')}
@@ -438,14 +460,17 @@ function check(){const dr=S.dr,st=dr.step;
  if(st===1){for(const k of ['sexe','situ','enf','min','anc'])if(!dr.p[k])return'Répondez à toutes les questions du profil.'}
  if(st>=2&&st<=7){const hb=H[st-2];if(visP(hb,dr.p).some(it=>!dr.a[hb.k+it.j]))return'Choisissez une note pour chaque phrase.';if(hb.alert&&!dr.alert)return'Répondez à la question sur le sentiment d\u2019être submergé(e).'}
  if(st===9){if(!dr.prios.length)return'Choisissez au moins une priorité.';if(dr.prios.some(k=>!(dr.plans[k]?.a||'').trim()))return'Indiquez une action concrète pour chaque priorité.'}
- if(st===10){const A=dr.acc;if(!A.t.length||!A.freq||!A.fmt||!A.pref)return'Choisissez le type, la fréquence, la forme et votre préférence.';if(A.fmt==='Autre'&&!A.fmtx.trim())return'Précisez la forme d\u2019accompagnement souhaitée.'}
- if(st===11){const P=dr.pr;if(!P.on)return'Indiquez si vous avez un besoin de prière.';if(P.on==='Oui'&&(!P.s||!P.txt.trim()||!P.u||!P.w||!P.v))return'Complétez votre demande de prière.'}
+ if(st===10){const A=dr.acc;if(!A.t.length||!A.freq||!A.fmt.length||!A.pref)return'Choisissez le type, la fréquence, la forme et votre préférence.';if(A.fmt.includes('Autre')&&!A.fmtx.trim())return'Précisez la forme d\u2019accompagnement souhaitée.'}
+ if(st===11){const P=dr.pr;if(!P.on)return'Indiquez si vous avez un besoin de prière.';if(P.on==='Oui'&&(!P.s.length||!P.txt.trim()||!P.u||!P.w.length||!P.v))return'Complétez votre demande de prière.'}
  if(st===12&&!dr.eng)return'Cochez votre engagement pour envoyer.';return''}
-const prObj=P=>({s:PR_S.indexOf(P.s),u:PR_U.indexOf(P.u),txt:P.txt.trim(),w:PR_W.indexOf(P.w),v:PR_V.indexOf(P.v),st:'En attente',date:today()});
+const prObj=P=>({s:P.s.map(x=>PR_S.indexOf(x)),u:PR_U.indexOf(P.u),txt:P.txt.trim(),w:P.w.map(x=>PR_W.indexOf(x)),v:PR_V.indexOf(P.v),st:'En attente',date:today()});
 async function submit(){const dr=S.dr,u=S.user,sexe=dr.p.sexe==='Une femme'?'F':'H';
  const rec={nom:u.nom,email:u.email,tel:u.tel||'',sexe,p:{...dr.p},ans:{...dr.a},prios:[...dr.prios],plans:JSON.parse(JSON.stringify(dr.plans)),acc:JSON.parse(JSON.stringify(dr.acc)),ex:{...dr.ex},accId:null,alert:dr.alert==='Souvent'||dr.alert==='Presque tout le temps',talk:Object.keys(dr.talk).filter(k=>dr.talk[k]),prayers:dr.pr.on==='Oui'?[prObj(dr.pr)]:[],cr:[],date:today(),ts:Date.now()};
  rec.scores=scoresOf(rec.ans,rec.p);
- await setDoc(doc(db,'bilans',u.uid),rec);S.mine={id:u.uid,...rec};S.dv='rapport';
+ const old=S.mine;
+ if(old){const arch={...old};delete arch.id;delete arch.prayers;delete arch.cr;await setDoc(doc(db,'bilans',u.uid,'historique',String(old.ts||Date.now())),arch);
+  rec.accId=old.accId||null;rec.prayers=[...rec.prayers,...(old.prayers||[])];rec.cr=old.cr||[];rec.prev={date:old.date,scores:old.scores};rec.nb=(old.nb||1)+1;S.myHist=null}
+ await setDoc(doc(db,'bilans',u.uid),rec);S.redo=false;S.mine={id:u.uid,...rec};S.dv='rapport';
  const sent=await sendMail(S.mine);S.flash=sent?`Votre bilan a été envoyé à ${u.email}. Pensez à vérifier vos courriers indésirables.`:'Votre bilan est enregistré. Vous pouvez le télécharger en PDF ci-dessous.'}
 function mailHtml(rec){const g=anaGlobal(rec);return `<h2 style="font-family:Georgia,serif;color:#5E0B15">Mon bilan – Marcher comme Lui</h2><p>${esc(g.synth)}</p><p><b>Points forts :</b><br>${g.forts.map(esc).join('<br>')}</p><p><b>Points à fortifier :</b><br>${g.faibles.map(esc).join('<br>')}</p>${H.map((h,i)=>`<p><b>${esc(titleP(h,rec.p))} – ${f1(rec.scores[i])}/5</b><br>${esc(anaHab(h,rec,i).t)}</p>`).join('')}<h3 style="color:#5E0B15">Mon plan pour l'année</h3>${rec.prios.map(k=>{const h=H.find(x=>x.k===k),pl=rec.plans[k]||{};return `<p><b>${esc(h.s)}</b><br>Action : ${esc(pl.a||'')}${pl.j?'<br>Objectif pour '+esc(CONF.etape)+' : '+esc(pl.j):''}${pl.v?'<br>Verset : '+esc(pl.v):''}</p>`}).join('')}<p><b>Accompagnement :</b> ${esc(rec.acc.t.join(', '))} – ${esc(rec.acc.freq)}</p>`}
 async function sendMail(rec){if(!EMAILJS.serviceId||!window.emailjs)return false;try{await emailjs.send(EMAILJS.serviceId,EMAILJS.templateId,{to_email:rec.email,to_name:rec.nom,contenu:mailHtml(rec)},{publicKey:EMAILJS.publicKey});return true}catch(e){console.error(e);return false}}
@@ -469,14 +494,19 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='next'){S.err=check();if(S.err){render();return}if(dr.step===12)return guard(async()=>{render();await submit();try{localStorage.removeItem(dKey())}catch(e){}render();window.scrollTo(0,0)});dr.step++;render();window.scrollTo(0,0);return}
  if(t.id==='prev'){S.err='';dr.step--;render();window.scrollTo(0,0);return}
  if(t.id==='resetacc'){dr.accTouched=false;render();return}
- if(t.dataset.dv){S.dv=t.dataset.dv;S.flash='';S.err='';if(S.dv==='priere')S.dr.pr={on:'Oui',s:'',u:'',txt:'',w:'',v:''};render();window.scrollTo(0,0);return}
+ if(t.dataset.dv==='hist'){S.dv='hist';S.hv=null;S.flash='';render();return guard(async()=>{S.myHist=await loadHist(S.user.uid);render()})}
+ if(t.dataset.dv){S.dv=t.dataset.dv;S.flash='';S.err='';if(S.dv==='priere')S.dr.pr={on:'Oui',s:[],u:'',txt:'',w:[],v:''};render();window.scrollTo(0,0);return}
  if(t.id==='home'){S.dv='home';S.flash='';S.err='';render();return}
  if(t.id==='pdf'){const m=document.getElementById('pdfmsg');if(!window.html2pdf){m.textContent='Le module PDF n\u2019est pas encore chargé. Réessayez dans quelques secondes.';return}m.textContent='Préparation du PDF…';document.body.classList.add('pdfmode');
   html2pdf().set({margin:[10,8,10,8],filename:'Mon-bilan-Marcher-comme-Lui.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:'.hab'}}).from(document.getElementById('rapport')).save().then(()=>{m.textContent='PDF téléchargé.';document.body.classList.remove('pdfmode')}).catch(()=>{m.textContent='Le PDF n\u2019a pas pu être créé.';document.body.classList.remove('pdfmode')});return}
  if(t.id==='mail')return guard(async()=>{t.textContent='Envoi…';const ok=await sendMail(S.mine);S.flash=ok?`Le bilan a été envoyé à ${S.user.email}.`:'L\u2019e-mail n\u2019a pas pu être envoyé. Téléchargez le PDF.';render()});
- if(t.id==='prsend')return guard(async()=>{const P=S.dr.pr;if(!P.s||!P.txt.trim()||!P.u||!P.w||!P.v){S.err='Complétez votre demande de prière.';render();return}const pr=[prObj(P),...S.mine.prayers];await updateDoc(doc(db,'bilans',S.user.uid),{prayers:pr});S.mine.prayers=pr;S.err='';S.dv='home';S.flash=P.u==='Urgent'?'Votre demande est transmise et signalée comme urgente à votre accompagnateur et au pasteur.':'Votre demande est transmise. Votre accompagnateur vous fera signe.';render()});
+ if(t.id==='prsend')return guard(async()=>{const P=S.dr.pr;if(!P.s.length||!P.txt.trim()||!P.u||!P.w.length||!P.v){S.err='Complétez votre demande de prière.';render();return}const pr=[prObj(P),...S.mine.prayers];await updateDoc(doc(db,'bilans',S.user.uid),{prayers:pr});S.mine.prayers=pr;S.err='';S.dv='home';S.flash=P.u==='Urgent'?'Votre demande est transmise et signalée comme urgente à votre accompagnateur et au pasteur.':'Votre demande est transmise. Votre accompagnateur vous fera signe.';render()});
  if(t.dataset.exa)return guard(async()=>{const i=+t.dataset.exa,pr=JSON.parse(JSON.stringify(S.mine.prayers));pr[i].st='Exaucée le '+today();pr[i].tem=document.getElementById('tm'+i).value.trim();await updateDoc(doc(db,'bilans',S.user.uid),{prayers:pr});S.mine.prayers=pr;render()});
- if(t.dataset.open){S.open=t.dataset.open;render();window.scrollTo(0,0);return}
+ if(t.dataset.open)return guard(async()=>{S.open=t.dataset.open;S.hv=null;const d=D.find(x=>x.id===S.open);render();window.scrollTo(0,0);if(d&&!d.hist){d.hist=await loadHist(d.id);render()}});
+ if(t.dataset.redo){S.redo=true;S.dr=loadDraft();S.err='';S.flash='';render();window.scrollTo(0,0);return}
+ if(t.id==='cancelredo'){S.redo=false;S.dv='home';try{localStorage.removeItem(dKey())}catch(e){}render();return}
+ if(t.id==='accself'){S.editAcc='self';S.err='';S.flash='';render();return}
+ if(t.dataset.hv){S.hv=S.hv===t.dataset.hv?null:t.dataset.hv;render();return}
  if(t.id==='close'){S.open=null;render();return}
  if(t.id==='reload')return guard(async()=>{S.err='';await loadData();render()});
  if(t.dataset.prayed)return guard(async()=>{const d=D.find(x=>x.id===S.open),pr=JSON.parse(JSON.stringify(d.prayers));pr[+t.dataset.prayed].st='Prié le '+today();await updateDoc(doc(db,'bilans',d.id),{prayers:pr});d.prayers=pr;render()});
@@ -487,14 +517,17 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.dataset.edit){S.editAcc=t.dataset.edit;S.err='';S.flash='';render();window.scrollTo(0,0);return}
  if(t.id==='acccancel'){S.editAcc=null;S.err='';render();return}
  if(t.id==='accsave')return guard(async()=>{const g=id=>document.getElementById(id).value.trim(),sx=app.querySelector('input[name=asx]:checked'),v={nom:g('an').toUpperCase(),pre:g('ap'),titre:g('at'),tel:g('aw'),sexe:sx?(sx.value==='Homme'?'H':'F'):''};
-  if(S.editAcc==='new'){v.email=g('ae').toLowerCase();S.err=!v.nom||!v.pre||!v.sexe||!v.email?'Renseignez le nom, le prénom, le sexe et l\u2019e-mail.':!emailOk(v.email)?'Cette adresse e-mail n\u2019est pas valide.':ACC.some(a=>a.email===v.email)?'Cette adresse e-mail est déjà utilisée.':'';if(S.err){render();return}
-   S.err='';render();const uid=await createAccUser(v.email);await setDoc(doc(db,'users',uid),{email:v.email,nom:accName(v),role:'acc'});await setDoc(doc(db,'accompagnateurs',uid),v);await sendPasswordResetEmail(auth,v.email);S.flash=`${accName(v)} a été ajouté(e). Un e-mail a été envoyé à ${v.email} pour choisir son mot de passe.`}
+  if(S.editAcc==='self'){if(!v.nom||!v.pre||!v.sexe){S.err='Renseignez votre nom, votre prénom et votre sexe.';render();return}v.email=S.user.email;await setDoc(doc(db,'accompagnateurs',S.user.uid),v);S.flash='Vous faites maintenant partie des accompagnateurs. Retrouvez vos disciples dans l\u2019onglet « Mes disciples ».'}
+  else if(S.editAcc==='new'){v.email=g('ae').toLowerCase();S.err=!v.nom||!v.pre||!v.sexe||!v.email?'Renseignez le nom, le prénom, le sexe et l\u2019e-mail.':!emailOk(v.email)?'Cette adresse e-mail n\u2019est pas valide.':ACC.some(a=>a.email===v.email)?'Cette adresse e-mail est déjà utilisée.':'';if(S.err){render();return}
+   S.err='';render();const ex=await getDocs(query(collection(db,'users'),where('email','==',v.email)));
+   if(ex.docs.length){const uid=ex.docs[0].id,r=ex.docs[0].data().role;await setDoc(doc(db,'users',uid),{nom:accName(v),role:r==='admin'?'admin':'acc'},{merge:true});await setDoc(doc(db,'accompagnateurs',uid),v);S.flash=`${accName(v)} avait déjà un compte : il est maintenant accompagnateur, avec son mot de passe habituel.`}
+   else{const uid=await createAccUser(v.email);await setDoc(doc(db,'users',uid),{email:v.email,nom:accName(v),role:'acc'});await setDoc(doc(db,'accompagnateurs',uid),v);await sendPasswordResetEmail(auth,v.email);S.flash=`${accName(v)} a été ajouté(e). Un e-mail a été envoyé à ${v.email} pour choisir son mot de passe.`}}
   else{if(!v.nom||!v.pre||!v.sexe){S.err='Renseignez le nom, le prénom et le sexe.';render();return}await updateDoc(doc(db,'accompagnateurs',S.editAcc),v);await updateDoc(doc(db,'users',S.editAcc),{nom:accName(v)});S.flash=`${accName(v)} a été mis(e) à jour.`}
   S.editAcc=null;await loadAcc();render()});
  if(t.dataset.inv)return guard(async()=>{const a=ACC.find(x=>x.id===t.dataset.inv);await sendPasswordResetEmail(auth,a.email);S.flash=`Un nouvel e-mail a été envoyé à ${a.email}.`;render()});
  if(t.dataset.del){S.delAcc=t.dataset.del;S.flash='';render();return}
  if(t.dataset.delno){S.delAcc=null;render();return}
- if(t.dataset.delok)return guard(async()=>{const id=t.dataset.delok,a=ACC.find(x=>x.id===id);for(const d of D.filter(d=>d.accId===id)){await updateDoc(doc(db,'bilans',d.id),{accId:null});d.accId=null}await setDoc(doc(db,'users',id),{role:'inactif'},{merge:true});await deleteDoc(doc(db,'accompagnateurs',id));S.delAcc=null;S.flash=`${accName(a)} a été supprimé(e) et ne peut plus se connecter.`;await loadAcc();render()});
+ if(t.dataset.delok)return guard(async()=>{const id=t.dataset.delok,a=ACC.find(x=>x.id===id);for(const d of D.filter(d=>d.accId===id)){await updateDoc(doc(db,'bilans',d.id),{accId:null});d.accId=null}const us=await getDoc(doc(db,'users',id));if(!us.exists()||us.data().role!=='admin')await setDoc(doc(db,'users',id),{role:'inactif'},{merge:true});await deleteDoc(doc(db,'accompagnateurs',id));S.delAcc=null;S.flash=`${accName(a)} a été supprimé(e) et ne peut plus se connecter.`;await loadAcc();render()});
  if(t.id==='confsave')return guard(async()=>{const cap=Math.max(1,+document.getElementById('cap').value||8);CONF.sig=document.getElementById('sig').value;CONF.cap=cap;await setDoc(doc(db,'config','eglise'),{sig:CONF.sig,cap:CONF.cap},{merge:true});S.flash='Paramètres enregistrés.';render()});
  if(t.id==='addt')return guard(async()=>{const v=document.getElementById('nt').value.trim();if(!v){S.err='Saisissez une dénomination.';render();return}if(CONF.titres.some(x=>x.toLowerCase()===v.toLowerCase())){S.err='Cette dénomination existe déjà.';render();return}const ti=[...CONF.titres,v];await setDoc(doc(db,'config','eglise'),{titres:ti},{merge:true});CONF.titres=ti;S.err='';render()});
  if(t.dataset.rmt)return guard(async()=>{const tt=CONF.titres[+t.dataset.rmt];if(ACC.some(a=>a.titre===tt)){S.err=`« ${tt} » est encore utilisé par un accompagnateur : modifiez-le d'abord.`;render();return}const ti=CONF.titres.filter(x=>x!==tt);await setDoc(doc(db,'config','eglise'),{titres:ti},{merge:true});CONF.titres=ti;S.err='';render()});});
@@ -508,8 +541,8 @@ app.addEventListener('change',e=>{const t=e.target,n=t.name,id=t.id,dr=S.dr;if(!
  else if(n==='prio'){const on=[...app.querySelectorAll('input[name=prio]:checked')].map(x=>x.value);if(on.length>2){t.checked=false;S.err='Deux priorités au maximum.';render();return}dr.prios=on;render()}
  else if(n==='at'){dr.accTouched=true;dr.acc.t=[...app.querySelectorAll('input[name=at]:checked')].map(x=>x.value)}
  else if(n==='dispo')dr.acc.dispo=[...app.querySelectorAll('input[name=dispo]:checked')].map(x=>x.value);
- else if(n==='freq'){dr.accTouched=true;dr.acc.freq=t.value}else if(n==='fmt'){dr.accTouched=true;dr.acc.fmt=t.value;render()}else if(n==='pref'){dr.accTouched=true;dr.acc.pref=t.value}else if(id==='deja')dr.acc.deja=t.value;
- else if(n==='on'){dr.pr.on=t.value;render()}else if(n==='prs')dr.pr.s=t.value;else if(n==='pru')dr.pr.u=t.value;else if(n==='prw')dr.pr.w=t.value;else if(n==='prv')dr.pr.v=t.value;
+ else if(n==='freq'){dr.accTouched=true;dr.acc.freq=t.value}else if(n==='fmt'){dr.accTouched=true;dr.acc.fmt=[...app.querySelectorAll('input[name=fmt]:checked')].map(x=>x.value);render()}else if(n==='pref'){dr.accTouched=true;dr.acc.pref=t.value}else if(id==='deja')dr.acc.deja=t.value;
+ else if(n==='on'){dr.pr.on=t.value;render()}else if(n==='prs')dr.pr.s=[...app.querySelectorAll('input[name=prs]:checked')].map(x=>x.value);else if(n==='pru')dr.pr.u=t.value;else if(n==='prw')dr.pr.w=[...app.querySelectorAll('input[name=prw]:checked')].map(x=>x.value);else if(n==='prv')dr.pr.v=t.value;
  else if(id==='eng')dr.eng=t.checked;else return;saveDraft()});
 /* démarrage */
 await loadConf();

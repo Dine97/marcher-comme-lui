@@ -27,9 +27,14 @@ service cloud.firestore {
       allow read: if signed() && (request.auth.uid == uid || isAdmin() || (isAcc() && resource.data.accId == request.auth.uid));
       allow create: if signed() && request.auth.uid == uid && request.resource.data.accId == null && role() == 'disc';
       allow update: if isAdmin()
-        || (signed() && request.auth.uid == uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['prayers']))
+        || (signed() && request.auth.uid == uid && request.resource.data.accId == resource.data.accId && request.resource.data.cr == resource.data.cr)
         || (isAcc() && resource.data.accId == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cr', 'prayers']));
       allow delete: if isAdmin();
+      match /historique/{h} {
+        allow read: if signed() && (request.auth.uid == uid || isAdmin() || (isAcc() && get(/databases/$(database)/documents/bilans/$(uid)).data.accId == request.auth.uid));
+        allow create: if signed() && request.auth.uid == uid;
+        allow update, delete: if isAdmin();
+      }
     }
   }
 }
