@@ -1,4 +1,4 @@
-const VERSION='mcl-v3';
+const VERSION='mcl-v4';
 const SHELL=['./','index.html','logo.jpg','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','bible/index.json','bible/themes.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)))});
 self.addEventListener('message',e=>{if(e.data==='skipWaiting')self.skipWaiting()});

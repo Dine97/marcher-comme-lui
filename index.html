@@ -534,7 +534,7 @@ async function descSearch(){const q=B.qd.trim();if(q.length<5){B.msg='Décrivez 
  const ai=await aiSearch(q),th=await themeMatch(q),seen=new Set(),rows=[];
  const add=async(refStr,titre,src)=>{const r=parseRef(refStr);if(!r)return;try{const bk=await getBook(r.b);if(!bk[r.c-1]||(r.v&&!bk[r.c-1][r.v-1]))return;const key=refTxt(r);if(seen.has(key))return;seen.add(key);rows.push({r,titre,src,t:r.v?bk[r.c-1][r.v-1]:bk[r.c-1][0]})}catch(e){}};
  if(ai)for(const x of ai.slice(0,5))await add(x.ref,x.titre,'ia');
- for(const x of th)await add(x.r,x.t,'idx');
+ for(const x of th){if(ai&&ai.length&&x.s<4)continue;await add(x.r,x.t,'idx')}
  B.busy=false;
  B.res=(ai===null?`<p class="note">La recherche intelligente n'est pas disponible pour le moment. Voici les passages connus les plus proches de votre description.</p>`:'')+
  (rows.length?rows.map((x,i)=>`<div class="hab"><button class="rlink" data-ref="${x.r.b}|${x.r.c}|${x.r.v||1}|${x.r.v2||x.r.v||1}|${x.r.c2||x.r.c}">${esc(refTxt(x.r))}</button> ${i===0?'<span class="pill p-ok">Le plus probable</span>':''}<br><span class="sm">${esc(x.titre||'')}</span><p class="sm" style="margin:4px 0 0;font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--mut)">« ${esc(x.t)} »</p></div>`).join(''):'<p class="mut">Aucun passage trouvé. Essayez de reformuler, ou utilisez la recherche par mots.</p>');
